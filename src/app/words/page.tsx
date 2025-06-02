@@ -14,41 +14,54 @@ export default function WordsPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
   const [wordsForCategory, setWordsForCategory] = useState<WordEntry[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false); // Manages loading state for words
+  const [isInitialLoading, setIsInitialLoading] = useState(true); // Manages initial loading of categories for display
   const [sidebarDefaultOpen, setSidebarDefaultOpen] = useState(false);
 
   useEffect(() => {
+    // Simulate loading categories for the main display area
+    setIsInitialLoading(true);
     setCategories(CATEGORIES_DATA);
-    // Set a default category if desired, e.g., the first one
-    if (CATEGORIES_DATA.length > 0) {
-    //   setSelectedCategory(CATEGORIES_DATA[0]); // Optionally select the first category by default
+    setIsInitialLoading(false); // Categories loaded
+
+    // Sidebar state persistence
+    const storedSidebarState = typeof window !== 'undefined' ? document.cookie.split('; ').find(row => row.startsWith('sidebar_state='))?.split('=')[1] : null;
+    if (storedSidebarState) {
+      setSidebarDefaultOpen(storedSidebarState === 'expanded');
+    } else {
+      // Default to open on larger screens, closed on smaller
+      setSidebarDefaultOpen(typeof window !== 'undefined' && window.innerWidth > 768);
     }
   }, []);
 
   useEffect(() => {
     if (selectedCategory) {
-      setIsLoading(true);
+      setIsLoading(true); // Start loading words for the selected category
+      // Simulate fetching words for the selected category
+      // In a real app, this might be an API call
       const categoryData = CATEGORIES_DATA.find(cat => cat.id === selectedCategory.id);
       setWordsForCategory(categoryData ? categoryData.words : []);
-      setIsLoading(false);
+      
+      // Simulate delay for loading words
+      const timer = setTimeout(() => {
+        setIsLoading(false); // Finish loading words
+      }, 300); // Adjust delay as needed
+      return () => clearTimeout(timer);
+
     } else {
       setWordsForCategory([]);
+      if (!isInitialLoading) setIsLoading(false); // Ensure loading is false if no category and not initial load
     }
-  }, [selectedCategory]);
+  }, [selectedCategory, isInitialLoading]);
 
   const handleSelectCategory = (category: Category) => {
-    setSelectedCategory(category);
-  };
-
-  useEffect(() => {
-    const storedSidebarState = typeof window !== 'undefined' ? document.cookie.split('; ').find(row => row.startsWith('sidebar_state='))?.split('=')[1] : null;
-    if (storedSidebarState) {
-      setSidebarDefaultOpen(storedSidebarState === 'expanded');
+    if (selectedCategory?.id === category.id) {
+      // Optionally deselect if the same category is clicked again
+      // setSelectedCategory(null); 
     } else {
-      setSidebarDefaultOpen(typeof window !== 'undefined' && window.innerWidth > 768);
+      setSelectedCategory(category);
     }
-  }, []);
-
+  };
 
   return (
     <SidebarProvider defaultOpen={sidebarDefaultOpen}>
@@ -58,17 +71,22 @@ export default function WordsPage() {
         <Sidebar 
             collapsible="icon" 
             variant="sidebar"
-            className="shadow-md border-r bg-sidebar text-sidebar-foreground md:hidden"
+            className="shadow-md border-r bg-sidebar text-sidebar-foreground md:hidden" // Mobile sidebar (drawer)
             style={{ '--sidebar-width': '16rem' } as React.CSSProperties}
         >
-            <MobileDrawerContent />
+            {/* For mobile, drawer content should list categories too */}
+            <AppSidebarContent
+                categories={categories}
+                selectedCategory={selectedCategory}
+                onSelectCategory={handleSelectCategory}
+             />
         </Sidebar>
 
         <Sidebar 
             collapsible="icon" 
-            variant="sidebar"
-            className="hidden md:flex shadow-md border-r bg-sidebar text-sidebar-foreground"
-            style={{ '--sidebar-width': '16rem' } as React.CSSProperties}
+            variant="sidebar" // Can be "sidebar", "floating", "inset"
+            className="hidden md:flex shadow-md border-r bg-sidebar text-sidebar-foreground" // Desktop sidebar
+            style={{ '--sidebar-width': '16rem' } as React.CSSProperties} // Sidebar width
         >
           <AppSidebarContent
             categories={categories}
@@ -82,7 +100,9 @@ export default function WordsPage() {
             <WordDisplay
               category={selectedCategory}
               words={wordsForCategory}
-              isLoading={isLoading}
+              isLoading={isLoading || isInitialLoading} //isLoading word list or isInitialLoading categories list
+              allCategories={categories}
+              onSelectCategory={handleSelectCategory}
             />
           </main>
         </SidebarInset>
