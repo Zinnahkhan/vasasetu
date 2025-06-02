@@ -19,7 +19,6 @@ export default function WordCard({ word }: WordCardProps) {
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = lang;
       
-      // Attempt to find a voice for the specified language
       const voices = window.speechSynthesis.getVoices();
       const voiceForLang = voices.find(voice => voice.lang === lang);
       if (voiceForLang) {
@@ -41,16 +40,16 @@ export default function WordCard({ word }: WordCardProps) {
   };
 
   return (
-    <Card className="flex flex-col justify-between rounded-xl border-border shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out bg-card overflow-hidden group min-h-[160px]">
+    <Card className="flex flex-col justify-between rounded-xl border-border shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out bg-card overflow-hidden group">
       <CardHeader className="pb-2 pt-4 px-4">
-        <div className="flex items-center justify-between gap-3">
-          <CardTitle className="font-headline font-semibold text-lg md:text-xl text-primary flex-grow truncate" title={word.bengali}>
+        <div className="flex items-start justify-between gap-3">
+          <CardTitle className="font-headline font-semibold text-lg md:text-xl text-primary flex-grow" title={word.bengali}>
             {word.bengali}
           </CardTitle>
           <Button 
             variant="ghost" 
             size="icon" 
-            className="text-accent hover:text-accent/80 rounded-full transition-transform group-hover:scale-110" 
+            className="text-accent hover:text-accent/80 rounded-full transition-transform group-hover:scale-110 flex-shrink-0" 
             onClick={() => handlePronunciation(word.bengali, 'bn-BD')}
             aria-label={`Listen to ${word.bengali}`}
           >
@@ -59,9 +58,9 @@ export default function WordCard({ word }: WordCardProps) {
         </div>
       </CardHeader>
       <CardContent className="pt-0 pb-4 px-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="font-body text-lg text-foreground truncate" title={word.malay}>{word.malay}</p>
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex-grow">
+            <p className="font-body text-lg text-foreground" title={word.malay}>{word.malay}</p>
             {word.pronunciation && (
               <p className="font-body text-xs text-muted-foreground mt-1">({word.pronunciation})</p>
             )}
@@ -69,7 +68,7 @@ export default function WordCard({ word }: WordCardProps) {
           <Button 
             variant="ghost" 
             size="icon" 
-            className="text-accent hover:text-accent/80 rounded-full transition-transform group-hover:scale-110" 
+            className="text-accent hover:text-accent/80 rounded-full transition-transform group-hover:scale-110 flex-shrink-0" 
             onClick={() => handlePronunciation(word.malay, 'ms-MY')}
             aria-label={`Listen to ${word.malay} (Malay)`}
           >
