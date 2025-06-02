@@ -37,19 +37,19 @@ const FeatureButton = React.forwardRef<HTMLButtonElement, FeatureButtonProps>(
   ({ title, description, icon, className, ...props }, ref) => {
     return (
       <Button
-        ref={ref} // Forward the ref here
+        ref={ref} 
         variant="outline"
         className={cn(
-          "h-auto p-4 flex flex-col items-start text-left shadow-md hover:shadow-lg transition-shadow rounded-lg border-border bg-card w-full",
+          "h-auto p-6 flex flex-col items-start text-left shadow-md hover:shadow-lg transition-shadow rounded-lg border-border bg-card w-full", // Reverted padding to p-6
           className
         )}
         {...props}
       >
-        <div className="flex items-center gap-2 mb-1.5">
+        <div className="flex items-center gap-3 mb-2"> {/* Reverted gap to 3 and mb to 2 */}
           {icon}
-          <h3 className="text-md font-semibold text-primary">{title}</h3>
+          <h3 className="text-xl font-semibold text-primary">{title}</h3> {/* Reverted font size to text-xl */}
         </div>
-        <p className="text-xs text-muted-foreground leading-snug">{description}</p>
+        <p className="text-sm text-muted-foreground">{description}</p> {/* Reverted font size to text-sm and removed leading-snug */}
       </Button>
     );
   }
@@ -223,7 +223,7 @@ export default function Home() {
                   <FeatureButton 
                     title="শব্দ" 
                     description="সংরক্ষিত শব্দভাণ্ডার অন্বেষণ করুন" 
-                    icon={<BookText className="w-6 h-6 text-accent" />}
+                    icon={<BookText className="w-7 h-7 text-accent" />} // Reverted icon size to w-7 h-7
                   />
                 </Link>
                 
@@ -274,3 +274,4 @@ export default function Home() {
     </SidebarProvider>
   );
 }
+
