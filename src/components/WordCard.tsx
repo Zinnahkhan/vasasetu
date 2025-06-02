@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { WordEntry } from '@/types';
@@ -24,7 +25,6 @@ export default function WordCard({ word }: WordCardProps) {
       if (voiceForLang) {
         utterance.voice = voiceForLang;
       } else if (voices.length > 0 && lang === 'bn-BD' && !voices.find(v => v.lang.startsWith('bn'))) {
-         // Fallback for Bengali if no specific voice
          console.warn(`No specific Bengali (bn-BD) voice found. Using default or first available.`);
       } else if (voices.length > 0 && lang === 'ms-MY' && !voices.find(v => v.lang.startsWith('ms'))) {
         console.warn(`No specific Malay (ms-MY) voice found. Using default or first available.`);
@@ -43,8 +43,8 @@ export default function WordCard({ word }: WordCardProps) {
   return (
     <Card className="flex flex-col justify-between rounded-xl border-border shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out bg-card overflow-hidden group min-h-[160px]">
       <CardHeader className="pb-2 pt-4 px-4">
-        <div className="flex items-center justify-between">
-          <CardTitle className="font-headline text-xl md:text-2xl text-primary flex-grow truncate" title={word.bengali}>
+        <div className="flex items-center justify-between gap-3">
+          <CardTitle className="font-headline font-semibold text-lg md:text-xl text-primary flex-grow truncate" title={word.bengali}>
             {word.bengali}
           </CardTitle>
           <Button 
