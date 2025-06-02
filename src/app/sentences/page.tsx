@@ -101,6 +101,17 @@ export default function SentencesPage() {
                 </Button>
               </Link>
             </div>
+            <div className="w-full flex justify-center">
+              <Link href="/" passHref legacyBehavior>
+                <Button 
+                  variant="outline" 
+                  className="mb-6 text-sm border-primary text-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary"
+                >
+                  <ArrowLeft className="mr-2 h-4 w-4" />
+                  হোমে ফিরে যান
+                </Button>
+              </Link>
+            </div>
             {/* Reusing WordDisplay; it will show "no words" message for now */}
             <WordDisplay
               category={selectedCategory}
