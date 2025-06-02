@@ -11,56 +11,50 @@ import { SidebarProvider, Sidebar, SidebarInset } from "@/components/ui/sidebar"
 import MobileDrawerContent from '@/components/MobileDrawerContent';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Home } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export default function WordsPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
   const [wordsForCategory, setWordsForCategory] = useState<WordEntry[]>([]);
-  const [isLoading, setIsLoading] = useState(false); // Manages loading state for words
-  const [isInitialLoading, setIsInitialLoading] = useState(true); // Manages initial loading of categories for display
+  const [isLoading, setIsLoading] = useState(false); 
+  const [isInitialLoading, setIsInitialLoading] = useState(true); 
   const [sidebarDefaultOpen, setSidebarDefaultOpen] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
-    // Simulate loading categories for the main display area
     setIsInitialLoading(true);
     setCategories(CATEGORIES_DATA);
-    setIsInitialLoading(false); // Categories loaded
+    setIsInitialLoading(false); 
 
-    // Sidebar state persistence
     const storedSidebarState = typeof window !== 'undefined' ? document.cookie.split('; ').find(row => row.startsWith('sidebar_state='))?.split('=')[1] : null;
     if (storedSidebarState) {
       setSidebarDefaultOpen(storedSidebarState === 'expanded');
     } else {
-      // Default to open on larger screens, closed on smaller
       setSidebarDefaultOpen(typeof window !== 'undefined' && window.innerWidth > 768);
     }
   }, []);
 
   useEffect(() => {
     if (selectedCategory) {
-      setIsLoading(true); // Start loading words for the selected category
-      // Simulate fetching words for the selected category
-      // In a real app, this might be an API call
+      setIsLoading(true); 
       const categoryData = CATEGORIES_DATA.find(cat => cat.id === selectedCategory.id);
       setWordsForCategory(categoryData ? categoryData.words : []);
       
-      // Simulate delay for loading words
       const timer = setTimeout(() => {
-        setIsLoading(false); // Finish loading words
-      }, 300); // Adjust delay as needed
+        setIsLoading(false); 
+      }, 300); 
       return () => clearTimeout(timer);
 
     } else {
       setWordsForCategory([]);
-      if (!isInitialLoading) setIsLoading(false); // Ensure loading is false if no category and not initial load
+      if (!isInitialLoading) setIsLoading(false); 
     }
   }, [selectedCategory, isInitialLoading]);
 
   const handleSelectCategory = (category: Category) => {
     if (selectedCategory?.id === category.id) {
-      // Optionally deselect if the same category is clicked again
-      // setSelectedCategory(null); 
     } else {
       setSelectedCategory(category);
     }
@@ -74,10 +68,9 @@ export default function WordsPage() {
         <Sidebar 
             collapsible="icon" 
             variant="sidebar"
-            className="shadow-md border-r bg-sidebar text-sidebar-foreground md:hidden" // Mobile sidebar (drawer)
+            className="shadow-md border-r bg-sidebar text-sidebar-foreground md:hidden"
             style={{ '--sidebar-width': '16rem' } as React.CSSProperties}
         >
-            {/* For mobile, drawer content should list categories too */}
             <AppSidebarContent
                 categories={categories}
                 selectedCategory={selectedCategory}
@@ -87,9 +80,9 @@ export default function WordsPage() {
 
         <Sidebar 
             collapsible="icon" 
-            variant="sidebar" // Can be "sidebar", "floating", "inset"
-            className="hidden md:flex shadow-md border-r bg-sidebar text-sidebar-foreground" // Desktop sidebar
-            style={{ '--sidebar-width': '16rem' } as React.CSSProperties} // Sidebar width
+            variant="sidebar" 
+            className="hidden md:flex shadow-md border-r bg-sidebar text-sidebar-foreground" 
+            style={{ '--sidebar-width': '16rem' } as React.CSSProperties} 
         >
           <AppSidebarContent
             categories={categories}
@@ -100,21 +93,31 @@ export default function WordsPage() {
 
         <SidebarInset>
           <main className="flex-1 p-4 md:p-6 lg:p-8 pt-20 md:pt-24">
-            <div className="w-full flex justify-center">
+            <div className="flex justify-between items-center w-full mb-6">
+              <Button
+                variant="outline"
+                className="flex items-center gap-2 text-primary border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary rounded-md px-3 py-2 text-sm transition-all duration-300 ease-in-out transform hover:scale-105"
+                onClick={() => router.back()}
+              >
+                <ArrowLeft className="h-4 w-4" />
+                পিছনে যান
+              </Button>
               <Link href="/" passHref legacyBehavior>
-                <Button 
-                  variant="outline" 
-                  className="mb-6 text-sm border-primary text-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary"
+                <Button
+                  as="a"
+                  variant="outline"
+                  size="icon"
+                  className="text-primary border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary rounded-full p-2 transition-all duration-300 ease-in-out transform hover:scale-105"
+                  aria-label="হোমে ফিরে যান"
                 >
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  হোমে ফিরে যান
+                  <Home className="h-5 w-5" />
                 </Button>
               </Link>
             </div>
             <WordDisplay
               category={selectedCategory}
               words={wordsForCategory}
-              isLoading={isLoading || isInitialLoading} //isLoading word list or isInitialLoading categories list
+              isLoading={isLoading || isInitialLoading} 
               allCategories={categories}
               onSelectCategory={handleSelectCategory}
             />

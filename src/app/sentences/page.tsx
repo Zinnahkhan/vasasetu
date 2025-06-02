@@ -4,22 +4,24 @@
 import { useState, useEffect } from 'react';
 import AppHeader from '@/components/layout/AppHeader';
 import AppSidebarContent from '@/components/layout/AppSidebarContent';
-import WordDisplay from '@/components/WordDisplay'; // Reusing WordDisplay for sentences for now
-import { SENTENCE_CATEGORIES_DATA } from '@/constants/sentenceCategories'; // New data source
+import WordDisplay from '@/components/WordDisplay'; 
+import { SENTENCE_CATEGORIES_DATA } from '@/constants/sentenceCategories'; 
 import type { Category, WordEntry } from '@/types';
 import { SidebarProvider, Sidebar, SidebarInset } from "@/components/ui/sidebar";
 import MobileDrawerContent from '@/components/MobileDrawerContent';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Home } from 'lucide-react'; // Import Home icon
+import { Home, ArrowLeft } from 'lucide-react'; 
+import { useRouter } from 'next/navigation';
 
 export default function SentencesPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
-  const [sentencesForCategory, setSentencesForCategory] = useState<WordEntry[]>([]); // Using WordEntry for sentences
+  const [sentencesForCategory, setSentencesForCategory] = useState<WordEntry[]>([]); 
   const [isLoading, setIsLoading] = useState(false);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [sidebarDefaultOpen, setSidebarDefaultOpen] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     setIsInitialLoading(true);
@@ -38,7 +40,6 @@ export default function SentencesPage() {
     if (selectedCategory) {
       setIsLoading(true);
       const categoryData = SENTENCE_CATEGORIES_DATA.find(cat => cat.id === selectedCategory.id);
-      // Since 'words' array is initially empty for sentences, this will set an empty array
       setSentencesForCategory(categoryData ? categoryData.words : []);
       
       const timer = setTimeout(() => {
@@ -67,9 +68,8 @@ export default function SentencesPage() {
             className="shadow-md border-r bg-sidebar text-sidebar-foreground md:hidden"
             style={{ '--sidebar-width': '16rem' } as React.CSSProperties}
         >
-            {/* Mobile drawer should list sentence categories */}
             <AppSidebarContent
-                categories={categories} // Pass sentence categories
+                categories={categories} 
                 selectedCategory={selectedCategory}
                 onSelectCategory={handleSelectCategory}
              />
@@ -82,7 +82,7 @@ export default function SentencesPage() {
             style={{ '--sidebar-width': '16rem' } as React.CSSProperties}
         >
           <AppSidebarContent
-            categories={categories} // Pass sentence categories
+            categories={categories} 
             selectedCategory={selectedCategory}
             onSelectCategory={handleSelectCategory}
           />
@@ -90,25 +90,33 @@ export default function SentencesPage() {
 
         <SidebarInset>
           <main className="flex-1 p-4 md:p-6 lg:p-8 pt-20 md:pt-24">
-            <div className="w-full flex justify-center mb-6">
-              <Link href="/" passHref legacyBehavior>
-                <Button 
-                  variant="outline" 
-                  size="icon"
-                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary rounded-full p-2"
-                  aria-label="হোমে ফিরে যান"
+            <div className="flex justify-between items-center w-full mb-6">
+                <Button
+                    variant="outline"
+                    className="flex items-center gap-2 text-primary border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary rounded-md px-3 py-2 text-sm transition-all duration-300 ease-in-out transform hover:scale-105"
+                    onClick={() => router.back()}
                 >
-                  <Home className="h-5 w-5" />
+                    <ArrowLeft className="h-4 w-4" />
+                    পিছনে যান
                 </Button>
-              </Link>
+                <Link href="/" passHref legacyBehavior>
+                    <Button
+                    as="a"
+                    variant="outline"
+                    size="icon"
+                    className="text-primary border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary rounded-full p-2 transition-all duration-300 ease-in-out transform hover:scale-105"
+                    aria-label="হোমে ফিরে যান"
+                    >
+                    <Home className="h-5 w-5" />
+                    </Button>
+                </Link>
             </div>
             
-            {/* Reusing WordDisplay; it will show "no words" message for now */}
             <WordDisplay
               category={selectedCategory}
               words={sentencesForCategory} 
               isLoading={isLoading || isInitialLoading}
-              allCategories={categories} // Pass sentence categories for initial display
+              allCategories={categories} 
               onSelectCategory={handleSelectCategory}
             />
           </main>
