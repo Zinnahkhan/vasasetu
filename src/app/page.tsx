@@ -15,15 +15,15 @@ import {
   TrendingUp,
   Languages,
   ArrowRightLeft,
-  Sparkles // Added Sparkles icon
+  Sparkles
 } from 'lucide-react';
 import { translateBengaliToMalay, type TranslateBengaliToMalayInput } from '@/ai/flows/translate-bengali-to-malay';
 import Link from 'next/link';
 import { SidebarProvider, Sidebar, SidebarInset } from "@/components/ui/sidebar";
 import MobileDrawerContent from '@/components/MobileDrawerContent';
 import { useToast } from "@/hooks/use-toast";
-import { CATEGORIES_DATA } from '@/constants/categories'; // Added import
-import type { WordEntry } from '@/types'; // Added import
+import { CATEGORIES_DATA } from '@/constants/categories';
+import type { WordEntry } from '@/types';
 
 // Helper components for buttons and info cards
 interface FeatureButtonProps {
@@ -85,7 +85,7 @@ function TranslateSection() {
       return;
     }
     setIsLoading(true);
-    setMalayText(''); // Clear previous translation
+    setMalayText(''); 
     try {
       const result = await translateBengaliToMalay({ bengaliWord: bengaliText } as TranslateBengaliToMalayInput);
       setMalayText(result.malayTranslation);
@@ -219,7 +219,6 @@ export default function Home() {
                   />
                 </Link>
                 
-                {/* Replaced FeatureButton for "নতুন শব্দ" with InfoCard for random word */}
                 <InfoCard title="এলোমেলো শব্দ" icon={<Sparkles className="w-7 h-7 text-accent" />}>
                   {randomWordEntry && randomWordCategoryName ? (
                     <div className="flex flex-col justify-center h-full">
@@ -235,7 +234,13 @@ export default function Home() {
                   )}
                 </InfoCard>
 
-                <FeatureButton title="বাক্য" description="উদাহরণসহ বাক্য সংগ্রহ দেখুন" icon={<MessageSquareText className="w-7 h-7 text-accent" />} onClick={() => handleFeatureButtonClick("বাক্য")} />
+                <Link href="/sentences" passHref legacyBehavior>
+                  <FeatureButton 
+                    title="বাক্য" 
+                    description="উদাহরণসহ বাক্য সংগ্রহ দেখুন" 
+                    icon={<MessageSquareText className="w-7 h-7 text-accent" />} 
+                  />
+                </Link>
                 <FeatureButton title="নতুন বাক্য" description="নতুন বাক্য যোগ ও অনুশীলন করুন" icon={<MessageSquarePlus className="w-7 h-7 text-accent" />} onClick={() => handleFeatureButtonClick("নতুন বাক্য")} />
               </div>
 

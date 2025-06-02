@@ -22,12 +22,12 @@ import { useRouter } from 'next/navigation';
 const menuItems = [
   { title: 'হোম', icon: Home, target: '/' },
   { title: 'শব্দ', icon: BookText, target: '/words' }, 
-  { title: 'নতুন শব্দ', icon: PlusCircle, target: '#new-word' },
-  { title: 'বাক্য', icon: MessageSquareText, target: '#sentences' },
-  { title: 'নতুন বাক্য', icon: MessageSquarePlus, target: '#new-sentence' },
+  { title: 'বাক্য', icon: MessageSquareText, target: '/sentences' }, // Updated target
+  { title: 'নতুন শব্দ', icon: PlusCircle, target: '#new-word' }, // Placeholder for now
+  { title: 'নতুন বাক্য', icon: MessageSquarePlus, target: '#new-sentence' }, // Placeholder for now
   { title: 'বাক্য তৈরির নিয়ম', icon: ClipboardList, target: '#sentence-rules' },
   { title: 'বেশি ব্যবহৃত', icon: TrendingUp, target: '#most-used' },
-  { title: 'অনুবাদ', icon: Languages, target: '#translate' }, // Corresponds to TranslateSection on home
+  { title: 'অনুবাদ', icon: Languages, target: '#translate' }, 
 ];
 
 export default function MobileDrawerContent() {
@@ -40,11 +40,10 @@ export default function MobileDrawerContent() {
       setOpenMobile(false);
     }
     
-    if (target.startsWith('/') && target !== '/') {
-      router.push(target); // Use router for page navigation
-    } else if (target.startsWith('#') && target !== '#translate') { // Specific handling for hash links
+    if (target.startsWith('/') && (target === '/words' || target === '/sentences')) {
+      router.push(target); 
+    } else if (target.startsWith('#') && target !== '#translate') { 
         const elementId = target.substring(1);
-        // Check if on homepage for hash links
         if (window.location.pathname === '/') {
             const element = document.getElementById(elementId);
             if (element) {
@@ -56,16 +55,14 @@ export default function MobileDrawerContent() {
                 });
             }
         } else {
-            // If not on homepage, navigate to homepage then scroll
             router.push('/' + target);
         }
-    } else if (target === '#translate') { // Special handling for TranslateSection on homepage
+    } else if (target === '#translate') { 
         if (window.location.pathname === '/') {
-            const translateSection = document.getElementById('translate-section'); // Assuming TranslateSection has an id="translate-section"
+            const translateSection = document.getElementById('translate-section-scroll-target'); 
             if (translateSection) {
                 translateSection.scrollIntoView({ behavior: 'smooth' });
             } else {
-                 // Fallback if ID not found, or add an ID to TranslateSection component
                  const translateCard = document.querySelector('div.max-w-5xl > div.grid ~ div.shadow-xl');
                  if (translateCard) {
                     translateCard.scrollIntoView({behavior: 'smooth'});
@@ -74,15 +71,13 @@ export default function MobileDrawerContent() {
                  }
             }
         } else {
-            router.push('/#translate-section-scroll-target'); // Navigate to home and let home page handle scroll for #translate
+            router.push('/#translate-section-scroll-target'); 
         }
     } else if (target === '/') {
-         toast({
-            title: "হোম",
-            description: "আপনি ইতিমধ্যে হোম পেজে আছেন অথবা হোমপেজে ফিরে যাচ্ছেন।",
-        });
         if (window.location.pathname !== '/') router.push('/');
+        else if (setOpenMobile) setOpenMobile(false); // Just close if already on home
     } else {
+        // For placeholder hash links like #new-word, #new-sentence
         toast({
             title: "কার্যকারিতা আসছে!",
             description: `"${title}" বৈশিষ্ট্যটি শীঘ্রই যুক্ত করা হবে।`,
@@ -100,8 +95,7 @@ export default function MobileDrawerContent() {
       <ScrollArea className="flex-1 px-2 py-2">
         <nav className="space-y-1">
           {menuItems.map((item) => (
-            // Use Link for targets starting with '/', Button for others
-            (item.target.startsWith('/') && item.target !== '/') ? (
+            (item.target === '/words' || item.target === '/sentences') ? (
               <Link href={item.target} key={item.title} passHref legacyBehavior>
                 <Button
                   as="a" 
