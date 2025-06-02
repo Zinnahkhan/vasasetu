@@ -27,19 +27,17 @@ import { cn } from "@/lib/utils";
 import * as React from "react";
 
 // Helper components for buttons and info cards
-interface FeatureButtonProps extends ButtonProps {
+interface FeatureButtonProps extends ButtonProps { // Extends ButtonProps
   title: string;
   description: string;
   icon: ReactNode;
-  href?: string; // Added to acknowledge href from Link
+  // href is implicitly handled by Link when asChild is used
 }
 
 const FeatureButton = React.forwardRef<HTMLButtonElement, FeatureButtonProps>(
-  ({ title, description, icon, className, asChild: propAsChild, ...restProps }, ref) => {
-    // `propAsChild` captures the asChild prop if passed (e.g., from <Link asChild>).
-    // `restProps` contains other props like href, onClick, etc.
-    // We pass `restProps` to the ShadCN Button, ensuring that `propAsChild` (from Link)
-    // does not interfere with the ShadCN Button's own asChild logic or get passed to DOM elements.
+  ({ title, description, icon, className, asChild, ...props }, ref) => {
+    // 'asChild' is now correctly destructured and passed to the ShadCN Button.
+    // 'props' will contain other button props like onClick, or href if Link is the parent.
     return (
       <Button
         ref={ref}
@@ -48,13 +46,21 @@ const FeatureButton = React.forwardRef<HTMLButtonElement, FeatureButtonProps>(
           "h-auto p-6 flex flex-col items-start text-left shadow-md hover:shadow-lg transition-shadow rounded-lg border-border bg-card w-full",
           className
         )}
-        {...restProps} // Pass props like href, onClick. propAsChild is not included here.
+        asChild={asChild} // Pass the asChild prop to the ShadCN Button
+        {...props}        // Pass the rest of the props (like href from Link)
       >
-        <div className="flex items-center gap-3 mb-2">
-          {icon}
-          <h3 className="text-xl font-semibold text-primary">{title}</h3>
-        </div>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        {/* Wrap children in a Fragment when asChild is true,
+            otherwise, Button itself handles its children.
+            ShadCN Button with asChild={true} expects a single child to clone props onto.
+            If Link is the parent with asChild, Link provides the <a> tag.
+        */}
+        <>
+          <div className="flex items-center gap-3 mb-2">
+            {icon}
+            <h3 className="text-xl font-semibold text-primary">{title}</h3>
+          </div>
+          <p className="text-sm text-muted-foreground">{description}</p>
+        </>
       </Button>
     );
   }
@@ -279,3 +285,4 @@ export default function Home() {
     </SidebarProvider>
   );
 }
+
