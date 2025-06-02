@@ -9,6 +9,9 @@ import { CATEGORIES_DATA } from '@/constants/categories';
 import type { Category, WordEntry } from '@/types';
 import { SidebarProvider, Sidebar, SidebarInset } from "@/components/ui/sidebar";
 import MobileDrawerContent from '@/components/MobileDrawerContent';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { ArrowLeft } from 'lucide-react';
 
 export default function WordsPage() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -97,6 +100,12 @@ export default function WordsPage() {
 
         <SidebarInset>
           <main className="flex-1 p-4 md:p-6 lg:p-8 pt-20 md:pt-24">
+            <Link href="/" passHref legacyBehavior>
+              <Button variant="outline" className="mb-6 text-sm">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                হোমে ফিরে যান
+              </Button>
+            </Link>
             <WordDisplay
               category={selectedCategory}
               words={wordsForCategory}
