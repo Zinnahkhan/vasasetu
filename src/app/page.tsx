@@ -3,7 +3,7 @@
 
 import { useState, useEffect, type ReactNode } from 'react';
 import AppHeader from '@/components/layout/AppHeader';
-import { Button } from "@/components/ui/button";
+import { Button, type ButtonProps } from "@/components/ui/button"; // Import ButtonProps
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -24,27 +24,30 @@ import MobileDrawerContent from '@/components/MobileDrawerContent';
 import { useToast } from "@/hooks/use-toast";
 import { CATEGORIES_DATA } from '@/constants/categories';
 import type { WordEntry } from '@/types';
+import { cn } from "@/lib/utils"; // Import cn utility
 
 // Helper components for buttons and info cards
-interface FeatureButtonProps {
+interface FeatureButtonProps extends React.ComponentProps<typeof Button> { // Extend ButtonProps for asChild etc.
   title: string;
   description: string;
   icon: ReactNode;
-  onClick?: () => void;
 }
 
-function FeatureButton({ title, description, icon, onClick }: FeatureButtonProps) {
+function FeatureButton({ title, description, icon, className, ...props }: FeatureButtonProps) {
   return (
     <Button
       variant="outline"
-      className="h-auto p-6 flex flex-col items-start text-left shadow-md hover:shadow-lg transition-shadow rounded-lg border-border bg-card w-full"
-      onClick={onClick}
+      className={cn(
+        "h-auto p-4 flex flex-col items-start text-left shadow-md hover:shadow-lg transition-shadow rounded-lg border-border bg-card w-full", // Reduced padding to p-4
+        className
+      )}
+      {...props} // Spread props to allow asChild, onClick etc.
     >
-      <div className="flex items-center gap-3 mb-2">
+      <div className="flex items-center gap-2 mb-1.5"> {/* Icon and Title container, reduced gap and mb */}
         {icon}
-        <h3 className="text-xl font-semibold text-primary">{title}</h3>
+        <h3 className="text-md font-semibold text-primary">{title}</h3> {/* Reduced title size to text-md */}
       </div>
-      <p className="text-sm text-muted-foreground">{description}</p>
+      <p className="text-xs text-muted-foreground leading-snug">{description}</p> {/* Reduced description size to text-xs, added leading-snug */}
     </Button>
   );
 }
@@ -211,11 +214,11 @@ export default function Home() {
           <main className="flex-1 p-4 md:p-6 lg:p-8 pt-20 md:pt-24">
             <div className="max-w-5xl mx-auto">
               <div className="grid grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
-                <Link href="/words" passHref legacyBehavior>
+                <Link href="/words" asChild>
                   <FeatureButton 
                     title="শব্দ" 
                     description="সংরক্ষিত শব্দভাণ্ডার অন্বেষণ করুন" 
-                    icon={<BookText className="w-7 h-7 text-accent" />} 
+                    icon={<BookText className="w-6 h-6 text-accent" />} // Icon size updated to w-6 h-6
                   />
                 </Link>
                 
@@ -236,14 +239,14 @@ export default function Home() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
-                <Link href="/sentences" passHref legacyBehavior>
+                <Link href="/sentences" asChild>
                   <FeatureButton 
                     title="বাক্য" 
                     description="উদাহরণসহ বাক্য সংগ্রহ দেখুন" 
-                    icon={<MessageSquareText className="w-7 h-7 text-accent" />} 
+                    icon={<MessageSquareText className="w-6 h-6 text-accent" />} // Icon size updated to w-6 h-6
                   />
                 </Link>
-                <FeatureButton title="নতুন বাক্য" description="নতুন বাক্য যোগ ও অনুশীলন করুন" icon={<MessageSquarePlus className="w-7 h-7 text-accent" />} onClick={() => handleFeatureButtonClick("নতুন বাক্য")} />
+                <FeatureButton title="নতুন বাক্য" description="নতুন বাক্য যোগ ও অনুশীলন করুন" icon={<MessageSquarePlus className="w-6 h-6 text-accent" />} onClick={() => handleFeatureButtonClick("নতুন বাক্য")} />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 gap-6 mb-6 md:mb-8">
