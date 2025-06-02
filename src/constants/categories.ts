@@ -62,6 +62,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'বিলিম্বি', malay: 'Belimbing Buluh', pronunciation: 'বেলিম্বিং বুলুহ' },
       { bengali: 'সাতকরা', malay: 'Limau Kasturi', pronunciation: 'লিমো কাস্তুরি' },
       { bengali: 'রামবুটান', malay: 'Rambutan', pronunciation: 'রামবুটান' },
+      { bengali: 'শরীফা', malay: 'Buah Seri Kaya', pronunciation: 'বুয়াহ সেরি কায়া' },
+      { bengali: 'নারকেল ডাব', malay: 'Air Kelapa Muda', pronunciation: 'আইর কেলাপা মুডা' },
+      { bengali: 'বেলুম্বু', malay: 'Kundang', pronunciation: 'কুন্দাং' },
     ],
   },
   {
@@ -73,6 +76,11 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'জবা', malay: 'Bunga Raya', pronunciation: 'বুঙ্গা রায়া' },
       { bengali: 'শাপলা', malay: 'Teratai', pronunciation: 'তেরাটাই' },
       { bengali: 'সূর্যমুখী', malay: 'Bunga Matahari', pronunciation: 'বুঙ্গা মাতাহারি' },
+      { bengali: 'রজনীগন্ধা', malay: 'Harum Sundal Malam', pronunciation: 'হারুম সুন্দাল মালাম' },
+      { bengali: 'गंधराज', malay: 'Kacapiring', pronunciation: 'কাচাপিরিং' },
+      { bengali: 'ডালিয়া', malay: 'Dahlia', pronunciation: 'ডালিয়া' },
+      { bengali: 'টিউলিপ', malay: 'Tulip', pronunciation: 'টিউলিপ' },
+      { bengali: 'অর্কিড', malay: 'Orkid', pronunciation: 'অরকিড' },
     ],
   },
   {
@@ -83,6 +91,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'আম গাছ', malay: 'Pokok Mangga', pronunciation: 'পোকোক মাংগা' },
       { bengali: 'নারকেল গাছ', malay: 'Pokok Kelapa', pronunciation: 'পোকোক কেলাপা' },
       { bengali: 'বট গাছ', malay: 'Pokok Ara', pronunciation: 'পোকোক আরা' },
+      { bengali: 'সেগুন গাছ', malay: 'Pokok Jati', pronunciation: 'পোকোক জাতি' },
+      { bengali: 'শাল গাছ', malay: 'Pokok Meranti', pronunciation: 'পোকোক মেরান্তি' },
+      { bengali: 'দেবদারু গাছ', malay: 'Pokok Ru', pronunciation: 'পোকোক রু' },
     ],
   },
   {
@@ -94,6 +105,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'সিংহ', malay: 'Singa', pronunciation: 'সিঙ্গা' },
       { bengali: 'হাতি', malay: 'Gajah', pronunciation: 'গাজাহ' },
       { bengali: 'বিড়াল', malay: 'Kucing', pronunciation: 'কুচিং' },
+      { bengali: 'ঘোড়া', malay: 'Kuda', pronunciation: 'কুডা' },
+      { bengali: 'গরু', malay: 'Lembu', pronunciation: 'লেমবু' },
+      { bengali: 'ছাগল', malay: 'Kambing', pronunciation: 'কাম্বিং' },
     ],
   },
   {
@@ -104,6 +118,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'দোয়েল', malay: 'Murai Kampung', pronunciation: 'মুরাই কাম্পুং' },
       { bengali: ' কাক', malay: 'Gagak', pronunciation: 'গাগাক' },
       { bengali: 'ময়ূর', malay: 'Merak', pronunciation: 'মেরাক' },
+      { bengali: 'টিয়া', malay: 'Nuri', pronunciation: 'নুরি' },
+      { bengali: 'কবুতর', malay: 'Merpati', pronunciation: 'মেরপাতি' },
+      { bengali: 'চড়ুই', malay: 'Pipit', pronunciation: 'পি পিত' },
     ],
   },
   {
@@ -114,6 +131,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'ইলিশ', malay: 'Ikan Terubuk', pronunciation: 'ইকান তেরুবুক' },
       { bengali: 'রুই', malay: 'Ikan Rohu', pronunciation: 'ইকান রোহু' },
       { bengali: 'কাতলা', malay: 'Ikan Tongsan', pronunciation: 'ইকান তোংসান' },
+      { bengali: 'শিং মাছ', malay: 'Ikan Keli', pronunciation: 'ইকান কেলি' },
+      { bengali: 'মাগুর মাছ', malay: 'Ikan Baung', pronunciation: 'ইকান বাউং' },
+      { bengali: 'চিংড়ি', malay: 'Udang', pronunciation: 'উডাং' },
     ],
   },
   {
@@ -125,6 +145,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'রুটি', malay: 'Roti', pronunciation: 'রোতি' },
       { bengali: 'মাংস', malay: 'Daging', pronunciation: 'ডাগিং' },
       { bengali: 'ডিম', malay: 'Telur', pronunciation: 'তেলুর' },
+      { bengali: 'সবজি', malay: 'Sayur', pronunciation: 'সায়ুর' },
+      { bengali: 'মিষ্টি', malay: 'Kuih / Manisan', pronunciation: 'কুইহ / মানিসান' },
+      { bengali: 'স্যুপ', malay: 'Sup', pronunciation: 'সুপ' },
     ],
   },
   {
@@ -136,6 +159,8 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'চা', malay: 'Teh', pronunciation: 'তেহ' },
       { bengali: 'কফি', malay: 'Kopi', pronunciation: 'কোপি' },
       { bengali: 'দুধ', malay: 'Susu', pronunciation: 'সুসু' },
+      { bengali: 'ফলের রস', malay: 'Jus Buah', pronunciation: 'জুস বুয়াহ' },
+      { bengali: 'শরবত', malay: 'Serbat', pronunciation: 'সেরবাত' },
     ],
   },
   {
@@ -147,6 +172,8 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'চেয়ার', malay: 'Kerusi', pronunciation: 'কেরুসি' },
       { bengali: 'খাট', malay: 'Katil', pronunciation: 'কাটিল' },
       { bengali: 'আলমারি', malay: 'Almari', pronunciation: 'আলমারি' },
+      { bengali: 'সোফা', malay: 'Sofa', pronunciation: 'সোফা' },
+      { bengali: 'আয়না', malay: 'Cermin', pronunciation: 'চেরমিন' },
     ],
   },
   {
@@ -158,6 +185,8 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'ফ্যান', malay: 'Kipas', pronunciation: 'কিপাস' },
       { bengali: 'বাতি', malay: 'Lampu', pronunciation: 'লাম্পু' },
       { bengali: 'মোবাইল', malay: 'Telefon Bimbit', pronunciation: 'তেলেফোন বিম্বিত' },
+      { bengali: 'কম্পিউটার', malay: 'Komputer', pronunciation: 'কম্পিউটার' },
+      { bengali: 'ফ্রিজ', malay: 'Peti Sejuk', pronunciation: 'পেতি সেজুক' },
     ],
   },
   {
@@ -169,6 +198,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'বাস', malay: 'Bas', pronunciation: 'বাস' },
       { bengali: 'সাইকেল', malay: 'Basikal', pronunciation: 'বাসিকাল' },
       { bengali: 'বিমান', malay: 'Kapal Terbang', pronunciation: 'কাপাল তেরবাং' },
+      { bengali: 'মোটরসাইকেল', malay: 'Motosikal', pronunciation: 'মোতোসিকাল' },
+      { bengali: 'ট্রেন', malay: 'Kereta Api', pronunciation: 'কেরেতা আপি' },
+      { bengali: 'নৌকা', malay: 'Perahu', pronunciation: 'পেরাহু' },
     ],
   },
   {
@@ -180,6 +212,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'হাত', malay: 'Tangan', pronunciation: 'তাঙ্গান' },
       { bengali: 'পা', malay: 'Kaki', pronunciation: 'কাকি' },
       { bengali: 'চোখ', malay: 'Mata', pronunciation: 'মাতা' },
+      { bengali: 'নাক', malay: 'Hidung', pronunciation: 'হিডুং' },
+      { bengali: 'কান', malay: 'Telinga', pronunciation: 'তেলিঙ্গা' },
+      { bengali: 'মুখ', malay: 'Muka / Mulut', pronunciation: 'মুকা / মুলুত' },
     ],
   },
   {
@@ -191,6 +226,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'প্যান্ট', malay: 'Seluar', pronunciation: 'সেলুয়ার' },
       { bengali: 'শাড়ি', malay: 'Sari', pronunciation: 'সারি' },
       { bengali: 'জুতা', malay: 'Kasut', pronunciation: 'কাসুত' },
+      { bengali: 'টুপি', malay: 'Topi', pronunciation: 'তোপি' },
+      { bengali: 'স্কার্ফ', malay: 'Skaf', pronunciation: 'স্কাফ' },
+      { bengali: 'গাউন', malay: 'Gaun', pronunciation: 'গাউন' },
     ],
   },
   {
@@ -202,6 +240,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'গ্লাস', malay: 'Gelas', pronunciation: 'গেলাস' },
       { bengali: 'চামচ', malay: 'Sudu', pronunciation: 'সুডু' },
       { bengali: ' ছুরি', malay: 'Pisau', pronunciation: 'পিসাউ' },
+      { bengali: 'বাটি', malay: 'Mangkuk', pronunciation: 'মাংকুক' },
+      { bengali: 'পাত্র', malay: 'Periuk', pronunciation: 'পেরিউক' },
+      { bengali: 'ঝাড়ু', malay: 'Penyapu', pronunciation: 'পেনিয়াপু' },
     ],
   },
   {
@@ -213,6 +254,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'নীল', malay: 'Biru', pronunciation: 'বিরু' },
       { bengali: 'সবুজ', malay: 'Hijau', pronunciation: 'হিজাউ' },
       { bengali: 'সাদা', malay: 'Putih', pronunciation: 'পুতিহ' },
+      { bengali: 'কালো', malay: 'Hitam', pronunciation: 'হিতাম' },
+      { bengali: 'হলুদ', malay: 'Kuning', pronunciation: 'কুনিং' },
+      { bengali: 'গোলাপী', malay: 'Merah Jambu', pronunciation: 'মেরাহ জাম্বু' },
     ],
   },
   {
@@ -224,6 +268,12 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'দুই', malay: 'Dua', pronunciation: 'ডুয়া' },
       { bengali: 'তিন', malay: 'Tiga', pronunciation: 'তিগা' },
       { bengali: 'চার', malay: 'Empat', pronunciation: 'এম্পাত' },
+      { bengali: 'পাঁচ', malay: 'Lima', pronunciation: 'লিমা' },
+      { bengali: 'ছয়', malay: 'Enam', pronunciation: 'এনাম' },
+      { bengali: 'সাত', malay: 'Tujuh', pronunciation: 'তুজুহ' },
+      { bengali: 'আট', malay: 'Lapan', pronunciation: 'লাপান' },
+      { bengali: 'নয়', malay: 'Sembilan', pronunciation: 'সেম্বিলান' },
+      { bengali: 'দশ', malay: 'Sepuluh', pronunciation: 'সেপুলুহ' },
     ],
   },
   {
@@ -235,6 +285,10 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'মা', malay: 'Ibu / Emak', pronunciation: 'ইবু / এমাঃ' },
       { bengali: 'ভাই', malay: 'Abang / Adik Lelaki', pronunciation: 'আবাং / আদিক লেলাকি' },
       { bengali: 'বোন', malay: 'Kakak / Adik Perempuan', pronunciation: 'কাকাঃ / আদিক পেরেম্পুয়ান' },
+      { bengali: 'দাদা', malay: 'Datuk (sebelah bapa)', pronunciation: 'ডাতুক (সেবে লাহ বাপা)' },
+      { bengali: 'নানা', malay: 'Datuk (sebelah ibu)', pronunciation: 'ডাতুক (সেবে লাহ ইবু)' },
+      { bengali: 'স্বামী', malay: 'Suami', pronunciation: 'সুয়ামি' },
+      { bengali: 'স্ত্রী', malay: 'Isteri', pronunciation: 'ইস্তেরি' },
     ],
   },
   {
@@ -246,6 +300,8 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'দুঃখী', malay: 'Sedih', pronunciation: 'সেডিহ' },
       { bengali: 'রাগান্বিত', malay: 'Marah', pronunciation: 'মারাহ' },
       { bengali: 'ভীত', malay: 'Takut', pronunciation: 'তাকুত' },
+      { bengali: 'অবাক', malay: 'Terkejut / Hairan', pronunciation: 'তেরকেজুত / হাইরান' },
+      { bengali: 'ক্লান্ত', malay: 'Penat / Letih', pronunciation: 'পেনাত / লেতিহ' },
     ],
   },
   {
@@ -257,6 +313,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'বিদ্যালয়', malay: 'Sekolah', pronunciation: 'সেকোলাহ' },
       { bengali: 'বাজার', malay: 'Pasar', pronunciation: 'পাসার' },
       { bengali: 'হাসপাতাল', malay: 'Hospital', pronunciation: 'হোস্পিতাল' },
+      { bengali: 'অফিস', malay: 'Pejabat', pronunciation: 'পেজাবাত' },
+      { bengali: 'পার্ক', malay: 'Taman', pronunciation: 'তামান' },
+      { bengali: 'রাস্তা', malay: 'Jalan', pronunciation: 'জালান' },
     ],
   },
   {
@@ -268,6 +327,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'শিক্ষক', malay: 'Guru', pronunciation: 'গুরু' },
       { bengali: 'প্রকৌশলী', malay: 'Jurutera', pronunciation: 'জুরুতেরা' },
       { bengali: 'পুলিশ', malay: 'Polis', pronunciation: 'পোলিস' },
+      { bengali: 'কৃষক', malay: 'Petani', pronunciation: 'পেতানি' },
+      { bengali: 'উকিল', malay: 'Peguam', pronunciation: 'পেগুয়াম' },
+      { bengali: 'ব্যবসায়ী', malay: 'Peniaga', pronunciation: 'পেনিয়াগা' },
     ],
   },
   {
@@ -278,6 +340,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'ক্রিকেট', malay: 'Kriket', pronunciation: 'ক্রিকেট' },
       { bengali: 'ফুটবল', malay: 'Bola Sepak', pronunciation: 'বোলা সেপাক' },
       { bengali: 'সাঁতার', malay: 'Berenang', pronunciation: 'বেরেনাং' },
+      { bengali: 'ব্যাডমিন্টন', malay: 'Badminton', pronunciation: 'ব্যাডমিন্টন' },
+      { bengali: 'দৌড়', malay: 'Larian', pronunciation: 'লারিয়ান' },
+      { bengali: 'দাবা', malay: 'Catur', pronunciation: 'চাতুর' },
     ],
   },
   {
@@ -288,6 +353,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'বই', malay: 'Buku', pronunciation: 'বুকু' },
       { bengali: 'কলম', malay: 'Pen', pronunciation: 'পেন' },
       { bengali: 'খাতা', malay: 'Buku Nota', pronunciation: 'বুকু নোতা' },
+      { bengali: 'পেন্সিল', malay: 'Pensel', pronunciation: 'পেনসেল' },
+      { bengali: 'রাবার', malay: 'Pemadam', pronunciation: 'পেমাদাম' },
+      { bengali: 'স্কেল', malay: 'Pembaris', pronunciation: 'পেমবারিস' },
     ],
   },
   {
@@ -299,16 +367,22 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'চাঁদ', malay: 'Bulan', pronunciation: 'বুলান' },
       { bengali: 'নদী', malay: 'Sungai', pronunciation: 'সুঙ্গাই' },
       { bengali: 'পাহাড়', malay: 'Bukit / Gunung', pronunciation: 'বুকিত / গুনুং' },
+      { bengali: 'সমুদ্র', malay: 'Laut', pronunciation: 'লাউত' },
+      { bengali: 'আকাশ', malay: 'Langit', pronunciation: 'লাংিত' },
+      { bengali: 'মেঘ', malay: 'Awan', pronunciation: 'আওয়ান' },
     ],
   },
   {
     id: 'religious_terms',
     name: 'ধর্মীয় শব্দ (Religious Terms)',
-    iconName: 'BookHeart', 
+    iconName: 'BookHeart',
     words: [
       { bengali: 'আল্লাহ', malay: 'Allah', pronunciation: 'আল্লাহ' },
       { bengali: 'মসজিদ', malay: 'Masjid', pronunciation: 'মসজিদ' },
       { bengali: 'নামাজ', malay: 'Solat', pronunciation: 'সোলাত' },
+      { bengali: 'কোরআন', malay: 'Al-Quran', pronunciation: 'আল-কুরআন' },
+      { bengali: 'রোজা', malay: 'Puasa', pronunciation: 'পুয়াসা' },
+      { bengali: 'হজ্জ', malay: 'Haji', pronunciation: 'হাজি' },
     ],
   },
   {
@@ -320,6 +394,13 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'সপ্তাহ', malay: 'Minggu', pronunciation: 'মিংগু' },
       { bengali: 'মাস', malay: 'Bulan', pronunciation: 'বুলান' },
       { bengali: 'বছর', malay: 'Tahun', pronunciation: 'তাহুন' },
+      { bengali: 'আজ', malay: 'Hari Ini', pronunciation: 'হারি ইনি' },
+      { bengali: 'কাল (আগামী)', malay: 'Esok', pronunciation: 'এসোক' },
+      { bengali: 'কাল (বিগত)', malay: 'Semalam', pronunciation: 'সেমালাম' },
+      { bengali: 'সকাল', malay: 'Pagi', pronunciation: 'পাগি' },
+      { bengali: 'দুপুর', malay: 'Tengah Hari', pronunciation: 'তেঙ্গাহ হারি' },
+      { bengali: 'বিকাল', malay: 'Petang', pronunciation: 'পেতাং' },
+      { bengali: 'রাত', malay: 'Malam', pronunciation: 'মালাম' },
     ],
   },
   {
@@ -330,6 +411,10 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'শ্বাস', malay: 'Nafas', pronunciation: 'নাফাস' },
       { bengali: 'ঘুম', malay: 'Tidur', pronunciation: 'তিডুর' },
       { bengali: 'হাঁটা', malay: 'Berjalan', pronunciation: 'বেরজালান' },
+      { bengali: 'খাওয়া', malay: 'Makan', pronunciation: 'মাকান' },
+      { bengali: 'পান করা', malay: 'Minum', pronunciation: 'মিনুম' },
+      { bengali: 'দেখা', malay: 'Melihat', pronunciation: 'মেলিহাত' },
+      { bengali: 'শোনা', malay: 'Mendengar', pronunciation: 'মেনডেঙ্গার' },
     ],
   },
   {
@@ -340,6 +425,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'বন্ধু', malay: 'Kawan', pronunciation: 'কাওয়ান' },
       { bengali: 'পরিবার', malay: 'Keluarga', pronunciation: 'কেলুয়ারগা' },
       { bengali: 'সমাজ', malay: 'Masyarakat', pronunciation: 'মাশিয়ারাকাত' },
+      { bengali: 'প্রতিবেশী', malay: 'Jiran', pronunciation: 'জিরান' },
+      { bengali: 'অতিথি', malay: 'Tetamu', pronunciation: 'তেতামু' },
+      { bengali: 'নাগরিক', malay: 'Warganegara', pronunciation: 'ওয়ারগানেগারা' },
     ],
   },
   {
@@ -350,6 +438,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'বৃত্ত', malay: 'Bulatan', pronunciation: 'বুলাতান' },
       { bengali: 'বর্গক্ষেত্র', malay: 'Segi Empat Sama', pronunciation: 'সেগি এম্পাত সামা' },
       { bengali: 'ত্রিভুজ', malay: 'Segi Tiga', pronunciation: 'সেগি তিগা' },
+      { bengali: 'আয়তক্ষেত্র', malay: 'Segi Empat Tepat', pronunciation: 'সেগি এম্পাত তেপাত' },
+      { bengali: 'ডিম্বাকৃতি', malay: 'Bujur', pronunciation: 'বুজুর' },
+      { bengali: 'ঘনক্ষেত্র', malay: 'Kubus', pronunciation: 'কুবুস' },
     ],
   },
   {
@@ -360,6 +451,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'শব্দ', malay: 'Perkataan', pronunciation: 'পেরকাতান' },
       { bengali: 'বাক্য', malay: 'Ayat', pronunciation: 'আয়াত' },
       { bengali: 'ভাষা', malay: 'Bahasa', pronunciation: 'বাহাসা' },
+      { bengali: 'বর্ণ', malay: 'Huruf', pronunciation: 'হুরুফ' },
+      { bengali: 'ব্যাকরণ', malay: 'Tatabahasa', pronunciation: 'তাতাবাহাসা' },
+      { bengali: 'অর্থ', malay: 'Makna / Erti', pronunciation: 'মাকনা / এরতি' },
     ],
   },
   {
@@ -370,6 +464,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'হাতুড়ি', malay: 'Tukul', pronunciation: 'তুকুল' },
       { bengali: 'স্ক্রু ড্রাইভার', malay: 'Pemutar Skru', pronunciation: 'পেমুতার স্ক্রু' },
       { bengali: 'করাত', malay: 'Gergaji', pronunciation: 'গেরগাজি' },
+      { bengali: 'প্লাস', malay: 'Playar', pronunciation: 'প্লায়ার' },
+      { bengali: 'কোদাল', malay: 'Cangkul', pronunciation: 'চাংকুল' },
+      { bengali: 'নিড়ানি', malay: 'Kait', pronunciation: 'কাইত' },
     ],
   },
   {
@@ -380,8 +477,9 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'হৃদয়', malay: 'Jantung', pronunciation: 'জান্তুং' },
       { bengali: 'ফুসফুস', malay: 'Paru-paru', pronunciation: 'পারু-পারু' },
       { bengali: 'মস্তিষ্ক', malay: 'Otak', pronunciation: 'ওতাক' },
+      { bengali: 'যকৃৎ', malay: 'Hati', pronunciation: 'হাতি' },
+      { bengali: 'বৃক্ক', malay: 'Buah Pinggang', pronunciation: 'বুয়াহ পিংগাং' },
+      { bengali: 'পাকস্থলী', malay: 'Perut', pronunciation: 'পেরুত' },
     ],
   },
 ];
-
-    
