@@ -15,7 +15,7 @@ import {
   TrendingUp,
   Languages,
   ArrowRightLeft,
-  MenuIcon // Changed from PanelLeft for the mobile drawer
+  MenuIcon
 } from 'lucide-react';
 import { translateBengaliToMalay, type TranslateBengaliToMalayInput } from '@/ai/flows/translate-bengali-to-malay';
 import { SidebarProvider, Sidebar, SidebarInset } from "@/components/ui/sidebar";
@@ -84,7 +84,6 @@ function TranslateSection() {
     setIsLoading(true);
     setMalayText(''); // Clear previous translation
     try {
-      // The category field is removed from the flow, so we don't pass it.
       const result = await translateBengaliToMalay({ bengaliWord: bengaliText } as TranslateBengaliToMalayInput);
       setMalayText(result.malayTranslation);
     } catch (error) {
@@ -157,13 +156,11 @@ function TranslateSection() {
 
 export default function Home() {
   const [isMounted, setIsMounted] = useState(false);
-  const [sidebarDefaultOpen, setSidebarDefaultOpen] = useState(false); // Mobile drawer closed by default
+  const [sidebarDefaultOpen, setSidebarDefaultOpen] = useState(false);
+  const { toast } = useToast(); // Added useToast hook call here
 
   useEffect(() => {
     setIsMounted(true);
-    // For mobile drawer, it's better to have it closed by default.
-    // Desktop sidebar (if any) could be open based on screen size.
-    // Since we removed the desktop category sidebar, this mainly affects mobile.
   }, []);
 
   if (!isMounted) {
@@ -171,7 +168,6 @@ export default function Home() {
   }
 
   const handleFeatureButtonClick = (featureTitle: string) => {
-    // Placeholder action
     console.log(`${featureTitle} button clicked`);
     toast({
         title: "কার্যকারিতা আসছে!",
@@ -184,20 +180,17 @@ export default function Home() {
     <SidebarProvider defaultOpen={sidebarDefaultOpen}>
       <div className="flex flex-col min-h-screen bg-background">
         <AppHeader />
-        {/* Sidebar for mobile drawer */}
         <Sidebar 
             collapsible="icon" 
-            variant="sidebar" // This variant is fine for a drawer
-            className="shadow-md border-r bg-sidebar text-sidebar-foreground md:hidden" // Only for mobile, hidden on md+
+            variant="sidebar"
+            className="shadow-md border-r bg-sidebar text-sidebar-foreground md:hidden"
             style={{ '--sidebar-width': '16rem' } as React.CSSProperties}
         >
             <MobileDrawerContent />
         </Sidebar>
 
-        {/* Main content area, SidebarInset handles padding for desktop if a persistent sidebar were present */}
-        {/* Since no persistent desktop sidebar, SidebarInset might not be strictly needed or can be simplified */}
         <SidebarInset>
-          <main className="flex-1 p-4 md:p-6 lg:p-8 pt-20 md:pt-24"> {/* Adjusted pt for fixed header */}
+          <main className="flex-1 p-4 md:p-6 lg:p-8 pt-20 md:pt-24">
             <div className="max-w-5xl mx-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
                 <FeatureButton title="শব্দ" description="সংরক্ষিত শব্দভাণ্ডার অন্বেষণ করুন" icon={<BookText className="w-7 h-7 text-accent" />} onClick={() => handleFeatureButtonClick("শব্দ")} />
