@@ -6,7 +6,7 @@ export const SENTENCE_CATEGORIES_DATA: Category[] = [
   {
     id: 'self_introduction',
     name: 'পরিচয় / আত্মপরিচয় (Self Introduction)',
-    iconName: 'UserCircle', // Or 'SmilePlus'
+    iconName: 'UserCircle', 
     words: [
       { bengali: 'আমার নাম [আপনার নাম]।', malay: 'Nama saya [Nama Anda].', pronunciation: 'নামা সায়া [নামা আন্দা].' },
       { bengali: 'আমি একজন ছাত্র।', malay: 'Saya seorang pelajar.', pronunciation: 'সায়া সেওরাং পেলাজার.' },
@@ -63,25 +63,73 @@ export const SENTENCE_CATEGORIES_DATA: Category[] = [
   {
     id: 'greetings_wishes',
     name: 'অভিবাদন ও শুভেচ্ছা (Greetings & Wishes)',
-    iconName: 'Handshake', // Or 'Sparkles'
-    words: [],
+    iconName: 'Handshake',
+    words: [
+      { bengali: 'স্বাগতম!', malay: 'Selamat datang!', pronunciation: 'সেলামাত ডাতাং!' },
+      { bengali: 'বিদায়।', malay: 'Selamat tinggal.', pronunciation: 'সেলামাত টিংগাল.' },
+      { bengali: 'ধন্যবাদ।', malay: 'Terima kasih.', pronunciation: 'তেরিমা কাসিহ.' },
+      { bengali: 'আপনাকে অনেক ধন্যবাদ।', malay: 'Terima kasih banyak.', pronunciation: 'তেরিমা কাসিহ বানিয়াক.' },
+      { bengali: 'কিছু না / স্বাগতম (ধন্যবাদের উত্তরে)।', malay: 'Sama-sama.', pronunciation: 'সামা-সামা.' },
+      { bengali: 'অনুগ্রহ করে।', malay: 'Tolong / Sila.', pronunciation: 'তোলং / সিলা.' },
+      { bengali: 'দুঃখিত।', malay: 'Maaf.', pronunciation: 'মাফ.' },
+      { bengali: 'আমি দুঃখিত (গভীর অর্থে)।', malay: 'Saya minta maaf.', pronunciation: 'সায়া মিনতা মাফ.' },
+      { bengali: 'শুভ জন্মদিন!', malay: 'Selamat hari jadi!', pronunciation: 'সেলামাত হারি জাডি!' },
+      { bengali: 'অভিনন্দন!', malay: 'Tahniah!', pronunciation: 'তাহনিয়াহ!' },
+      { bengali: 'আপনার যাত্রা শুভ হোক।', malay: 'Selamat jalan.', pronunciation: 'সেলামাত জালান.' },
+      { bengali: 'শুভ নববর্ষ!', malay: 'Selamat tahun baru!', pronunciation: 'সেলামাত তাহুন বারু!' },
+      { bengali: 'ঈদ মোবারক!', malay: 'Selamat Hari Raya!', pronunciation: 'সেলামাত হারি রায়া!' },
+      { bengali: 'শুভ বিবাহ!', malay: 'Selamat pengantin baru!', pronunciation: 'সেলামাত পেংআনতিন বারু!' },
+      { bengali: 'আপনার দিনটি শুভ হোক!', malay: 'Semoga hari anda menyenangkan!', pronunciation: 'সেমোগা হারি আন্দা মেনিয়েনাংকান!' },
+    ],
   },
   {
     id: 'questions_answers',
     name: 'জিজ্ঞাসা ও উত্তর (Questions & Answers)',
-    iconName: 'HelpCircle', // Or 'MessagesSquare'
-    words: [],
+    iconName: 'HelpCircle',
+    words: [
+      { bengali: 'এটা কি?', malay: 'Apa ini?', pronunciation: 'আপা ইনি?' },
+      { bengali: 'ওটা কি?', malay: 'Apa itu?', pronunciation: 'আপা ইতু?' },
+      { bengali: 'কে?', malay: 'Siapa?', pronunciation: 'সিয়াপা?' },
+      { bengali: 'কোথায়?', malay: 'Di mana?', pronunciation: 'ডি মানা?' },
+      { bengali: 'কখন?', malay: 'Bila?', pronunciation: 'বিলা?' },
+      { bengali: 'কেন?', malay: 'Kenapa / Mengapa?', pronunciation: 'কেনাপা / মেংআপা?' },
+      { bengali: 'কিভাবে?', malay: 'Bagaimana / Macam mana?', pronunciation: 'বাগাঈমানা / মাচাম মানা?' },
+      { bengali: 'কত?', malay: 'Berapa?', pronunciation: 'বেরাপা?' },
+      { bengali: 'এর দাম কত?', malay: 'Berapa harganya ini?', pronunciation: 'বেরাপা হারগানিয়া ইনি?' },
+      { bengali: 'হ্যাঁ।', malay: 'Ya.', pronunciation: 'ইয়া.' },
+      { bengali: 'না।', malay: 'Tidak.', pronunciation: 'টিডাক.' },
+      { bengali: 'আমি জানি না।', malay: 'Saya tidak tahu.', pronunciation: 'সায়া টিডাক তাহু.' },
+      { bengali: 'আমি বুঝতে পারছি।', malay: 'Saya faham.', pronunciation: 'সায়া ফাহাম.' },
+      { bengali: 'আমি বুঝতে পারছি না।', malay: 'Saya tidak faham.', pronunciation: 'সায়া টিডাক ফাহাম.' },
+      { bengali: 'আপনি কি এটা আবার বলতে পারবেন?', malay: 'Bolehkah anda ulang semula?', pronunciation: 'বোলেহকাহ আন্দা উলাং সেমুলা?' },
+    ],
   },
   {
     id: 'time_date',
     name: 'সময় ও তারিখ (Time & Date)',
     iconName: 'CalendarClock',
-    words: [],
+    words: [
+      { bengali: 'এখন কয়টা বাজে?', malay: 'Pukul berapa sekarang?', pronunciation: 'পুকুল বেরাপা সেকারাং?' },
+      { bengali: 'আজ কি বার?', malay: 'Hari ini hari apa?', pronunciation: 'হারি ইনি হারি আপা?' },
+      { bengali: 'আজকের তারিখ কত?', malay: 'Berapa haribulan hari ini?', pronunciation: 'বেরাপা হারিবুলান হারি ইনি?' },
+      { bengali: 'সকাল দশটা।', malay: 'Pukul sepuluh pagi.', pronunciation: 'পুকুল সেপুলুহ পাগি.' },
+      { bengali: 'দুপুর একটা।', malay: 'Pukul satu tengah hari.', pronunciation: 'পুকুল সাতু তেংআহ হারি.' },
+      { bengali: 'গতকাল সোমবার ছিল।', malay: 'Semalam hari Isnin.', pronunciation: 'সেমালাম হারি ইসনিন.' },
+      { bengali: 'আগামীকাল বুধবার।', malay: 'Esok hari Rabu.', pronunciation: 'এসোক হারি রাবু.' },
+      { bengali: 'এক ঘন্টা পরে।', malay: 'Satu jam lagi.', pronunciation: 'সাতু জাম লাগি.' },
+      { bengali: 'কিছুক্ষণ আগে।', malay: 'Sebentar tadi.', pronunciation: 'সেবেন্তার তাডি.' },
+      { bengali: 'দেরি হয়ে গেছে।', malay: 'Sudah lewat.', pronunciation: 'সুডাহ লেওয়াত.' },
+      { bengali: 'খুব তাড়াতাড়ি।', malay: 'Terlalu awal.', pronunciation: 'তেরলালু আওয়াল.' },
+      { bengali: 'প্রতিদিন।', malay: 'Setiap hari.', pronunciation: 'সেটিয়াপ হারি.' },
+      { bengali: 'এই সপ্তাহে।', malay: 'Minggu ini.', pronunciation: 'মিংগু ইনি.' },
+      { bengali: 'পরের মাসে।', malay: 'Bulan depan.', pronunciation: 'বুলান ডেপান.' },
+      { bengali: 'গত বছর।', malay: 'Tahun lepas.', pronunciation: 'তাহুন লেপাস.' },
+    ],
   },
   {
     id: 'places_directions',
     name: 'স্থান ও দিকনির্দেশনা (Places & Directions)',
-    iconName: 'Map', // Or 'Navigation'
+    iconName: 'Map', 
     words: [],
   },
   {
@@ -99,25 +147,25 @@ export const SENTENCE_CATEGORIES_DATA: Category[] = [
   {
     id: 'shopping',
     name: 'বাজার ও কেনাকাটা (Shopping)',
-    iconName: 'ShoppingBag', // Or 'Store'
+    iconName: 'ShoppingBag', 
     words: [],
   },
   {
     id: 'transport_travel',
     name: 'পরিবহন ও যাত্রা (Transport & Travel)',
-    iconName: 'Plane', // Or 'Car'
+    iconName: 'Plane', 
     words: [],
   },
   {
     id: 'hotel_accommodation',
     name: 'হোটেল ও আবাসন (Hotel & Accommodation)',
-    iconName: 'Hotel', // Or 'BedDouble'
+    iconName: 'Hotel', 
     words: [],
   },
   {
     id: 'health_medical',
     name: 'স্বাস্থ্য ও চিকিৎসা (Health & Medical)',
-    iconName: 'HeartPulse', // Or 'Stethoscope'
+    iconName: 'HeartPulse', 
     words: [],
   },
   {
@@ -129,13 +177,13 @@ export const SENTENCE_CATEGORIES_DATA: Category[] = [
   {
     id: 'school_education',
     name: 'স্কুল ও শিক্ষা (School & Education)',
-    iconName: 'School', // Or 'BookOpen'
+    iconName: 'School', 
     words: [],
   },
   {
     id: 'weather_nature',
     name: 'আবহাওয়া ও প্রকৃতি (Weather & Nature)',
-    iconName: 'CloudSun', // Or 'MountainSnow'
+    iconName: 'CloudSun', 
     words: [],
   },
   {
@@ -147,25 +195,25 @@ export const SENTENCE_CATEGORIES_DATA: Category[] = [
   {
     id: 'permission_prohibition',
     name: 'অনুমতি ও নিষেধ (Permission & Prohibition)',
-    iconName: 'CheckCircle2', // Or 'Ban'
+    iconName: 'CheckCircle2', 
     words: [],
   },
   {
     id: 'likes_dislikes_desires',
     name: 'ইচ্ছা, ভালোবাসা ও ঘৃণা (Likes, Dislikes, Desires)',
-    iconName: 'ThumbsUp', // Or 'ThumbsDown', 'Heart'
+    iconName: 'ThumbsUp', 
     words: [],
   },
   {
     id: 'wishes_congratulations',
     name: 'শুভকামনা ও অভিনন্দন (Wishes & Congratulations)',
-    iconName: 'Gift', // Or 'PartyPopper'
+    iconName: 'Gift', 
     words: [],
   },
   {
     id: 'problems_complaints',
     name: 'সমস্যা ও অভিযোগ (Problems & Complaints)',
-    iconName: 'MessageCircleWarning', // Or 'Frown'
+    iconName: 'MessageCircleWarning', 
     words: [],
   },
   {
@@ -177,31 +225,31 @@ export const SENTENCE_CATEGORIES_DATA: Category[] = [
   {
     id: 'phone_calls_messages',
     name: 'ফোন কল ও বার্তা (Phone Calls & Messages)',
-    iconName: 'Phone', // Or 'Mail'
+    iconName: 'Phone', 
     words: [],
   },
   {
     id: 'bank_money',
     name: 'ব্যাংক ও টাকা-পয়সা (Bank & Money)',
-    iconName: 'Landmark', // Or 'CreditCard'
+    iconName: 'Landmark', 
     words: [],
   },
   {
     id: 'religious_expressions',
     name: 'ধর্মীয় বিষয় (Religious Expressions)',
-    iconName: 'BookHeart', // Or 'Church' (though 'BookHeart' is more general)
+    iconName: 'BookHeart', 
     words: [],
   },
   {
     id: 'sports_entertainment',
     name: 'খেলা ও বিনোদন (Sports & Entertainment)',
-    iconName: 'Gamepad2', // Or 'Film'
+    iconName: 'Gamepad2', 
     words: [],
   },
   {
     id: 'orders_requests_advice',
     name: 'আদেশ, অনুরোধ ও পরামর্শ (Orders, Requests & Advice)',
-    iconName: 'ClipboardEdit', // Or 'Lightbulb'
+    iconName: 'ClipboardEdit', 
     words: [],
   },
   {
@@ -213,7 +261,7 @@ export const SENTENCE_CATEGORIES_DATA: Category[] = [
   {
     id: 'emergency_situations',
     name: 'জরুরি পরিস্থিতি (Emergency Situations)',
-    iconName: 'TriangleAlert', // Or 'Siren'
+    iconName: 'TriangleAlert', 
     words: [],
   },
   {
@@ -225,14 +273,15 @@ export const SENTENCE_CATEGORIES_DATA: Category[] = [
   {
     id: 'job_application_interview',
     name: 'চাকরি আবেদন ও ইন্টারভিউ (Job Application & Interview)',
-    iconName: 'FileText', // Or 'UserCheck'
+    iconName: 'FileText', 
     words: [],
   },
   {
     id: 'miscellaneous_common_phrases',
     name: 'অন্যান্য সাধারণ কথোপকথন (Miscellaneous Common Phrases)',
-    iconName: 'MessageSquareMore', // Or 'ListChecks'
+    iconName: 'MessageSquareMore', 
     words: [],
   },
 ];
 
+    
