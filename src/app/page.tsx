@@ -18,6 +18,7 @@ import {
   MenuIcon
 } from 'lucide-react';
 import { translateBengaliToMalay, type TranslateBengaliToMalayInput } from '@/ai/flows/translate-bengali-to-malay';
+import Link from 'next/link'; // Import Link
 import { SidebarProvider, Sidebar, SidebarInset } from "@/components/ui/sidebar";
 import MobileDrawerContent from '@/components/MobileDrawerContent';
 import { useToast } from "@/hooks/use-toast";
@@ -157,7 +158,7 @@ function TranslateSection() {
 export default function Home() {
   const [isMounted, setIsMounted] = useState(false);
   const [sidebarDefaultOpen, setSidebarDefaultOpen] = useState(false);
-  const { toast } = useToast(); // Added useToast hook call here
+  const { toast } = useToast(); 
 
   useEffect(() => {
     setIsMounted(true);
@@ -193,7 +194,13 @@ export default function Home() {
           <main className="flex-1 p-4 md:p-6 lg:p-8 pt-20 md:pt-24">
             <div className="max-w-5xl mx-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
-                <FeatureButton title="শব্দ" description="সংরক্ষিত শব্দভাণ্ডার অন্বেষণ করুন" icon={<BookText className="w-7 h-7 text-accent" />} onClick={() => handleFeatureButtonClick("শব্দ")} />
+                <Link href="/words" passHref legacyBehavior>
+                  <FeatureButton 
+                    title="শব্দ" 
+                    description="সংরক্ষিত শব্দভাণ্ডার অন্বেষণ করুন" 
+                    icon={<BookText className="w-7 h-7 text-accent" />} 
+                  />
+                </Link>
                 <FeatureButton title="নতুন শব্দ" description="আপনার শব্দ তালিকায় নতুন শব্দ যোগ করুন" icon={<PlusCircle className="w-7 h-7 text-accent" />} onClick={() => handleFeatureButtonClick("নতুন শব্দ")} />
                 <FeatureButton title="বাক্য" description="উদাহরণসহ বাক্য সংগ্রহ দেখুন" icon={<MessageSquareText className="w-7 h-7 text-accent" />} onClick={() => handleFeatureButtonClick("বাক্য")} />
                 <FeatureButton title="নতুন বাক্য" description="নতুন বাক্য যোগ ও অনুশীলন করুন" icon={<MessageSquarePlus className="w-7 h-7 text-accent" />} onClick={() => handleFeatureButtonClick("নতুন বাক্য")} />
