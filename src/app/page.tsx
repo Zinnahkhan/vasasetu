@@ -8,7 +8,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import {
   BookText,
-  PlusCircle,
   MessageSquareText,
   MessageSquarePlus,
   ClipboardList,
@@ -25,32 +24,38 @@ import { useToast } from "@/hooks/use-toast";
 import { CATEGORIES_DATA } from '@/constants/categories';
 import type { WordEntry } from '@/types';
 import { cn } from "@/lib/utils"; // Import cn utility
+import * as React from "react"; // Import React for forwardRef
 
 // Helper components for buttons and info cards
-interface FeatureButtonProps extends React.ComponentProps<typeof Button> { // Extend ButtonProps for asChild etc.
+interface FeatureButtonProps extends ButtonProps { 
   title: string;
   description: string;
   icon: ReactNode;
 }
 
-function FeatureButton({ title, description, icon, className, ...props }: FeatureButtonProps) {
-  return (
-    <Button
-      variant="outline"
-      className={cn(
-        "h-auto p-4 flex flex-col items-start text-left shadow-md hover:shadow-lg transition-shadow rounded-lg border-border bg-card w-full", // Reduced padding to p-4
-        className
-      )}
-      {...props} // Spread props to allow asChild, onClick etc.
-    >
-      <div className="flex items-center gap-2 mb-1.5"> {/* Icon and Title container, reduced gap and mb */}
-        {icon}
-        <h3 className="text-md font-semibold text-primary">{title}</h3> {/* Reduced title size to text-md */}
-      </div>
-      <p className="text-xs text-muted-foreground leading-snug">{description}</p> {/* Reduced description size to text-xs, added leading-snug */}
-    </Button>
-  );
-}
+const FeatureButton = React.forwardRef<HTMLButtonElement, FeatureButtonProps>(
+  ({ title, description, icon, className, ...props }, ref) => {
+    return (
+      <Button
+        ref={ref} // Forward the ref here
+        variant="outline"
+        className={cn(
+          "h-auto p-4 flex flex-col items-start text-left shadow-md hover:shadow-lg transition-shadow rounded-lg border-border bg-card w-full",
+          className
+        )}
+        {...props}
+      >
+        <div className="flex items-center gap-2 mb-1.5">
+          {icon}
+          <h3 className="text-md font-semibold text-primary">{title}</h3>
+        </div>
+        <p className="text-xs text-muted-foreground leading-snug">{description}</p>
+      </Button>
+    );
+  }
+);
+FeatureButton.displayName = 'FeatureButton';
+
 
 interface InfoCardProps {
   title: string;
@@ -218,7 +223,7 @@ export default function Home() {
                   <FeatureButton 
                     title="শব্দ" 
                     description="সংরক্ষিত শব্দভাণ্ডার অন্বেষণ করুন" 
-                    icon={<BookText className="w-6 h-6 text-accent" />} // Icon size updated to w-6 h-6
+                    icon={<BookText className="w-6 h-6 text-accent" />}
                   />
                 </Link>
                 
@@ -243,7 +248,7 @@ export default function Home() {
                   <FeatureButton 
                     title="বাক্য" 
                     description="উদাহরণসহ বাক্য সংগ্রহ দেখুন" 
-                    icon={<MessageSquareText className="w-6 h-6 text-accent" />} // Icon size updated to w-6 h-6
+                    icon={<MessageSquareText className="w-6 h-6 text-accent" />}
                   />
                 </Link>
                 <FeatureButton title="নতুন বাক্য" description="নতুন বাক্য যোগ ও অনুশীলন করুন" icon={<MessageSquarePlus className="w-6 h-6 text-accent" />} onClick={() => handleFeatureButtonClick("নতুন বাক্য")} />
