@@ -15,13 +15,15 @@ import {
   TrendingUp,
   Languages,
   ArrowRightLeft,
-  MenuIcon
+  Sparkles // Added Sparkles icon
 } from 'lucide-react';
 import { translateBengaliToMalay, type TranslateBengaliToMalayInput } from '@/ai/flows/translate-bengali-to-malay';
-import Link from 'next/link'; // Import Link
+import Link from 'next/link';
 import { SidebarProvider, Sidebar, SidebarInset } from "@/components/ui/sidebar";
 import MobileDrawerContent from '@/components/MobileDrawerContent';
 import { useToast } from "@/hooks/use-toast";
+import { CATEGORIES_DATA } from '@/constants/categories'; // Added import
+import type { WordEntry } from '@/types'; // Added import
 
 // Helper components for buttons and info cards
 interface FeatureButtonProps {
@@ -101,7 +103,7 @@ function TranslateSection() {
   };
 
   return (
-    <Card className="shadow-xl rounded-lg border-border bg-card overflow-hidden">
+    <Card className="shadow-xl rounded-lg border-border bg-card overflow-hidden" id="translate-section-scroll-target">
       <CardHeader className="pb-4 pt-6 px-6">
         <div className="flex items-center gap-3">
           <Languages className="w-8 h-8 text-primary" />
@@ -159,9 +161,24 @@ export default function Home() {
   const [isMounted, setIsMounted] = useState(false);
   const [sidebarDefaultOpen, setSidebarDefaultOpen] = useState(false);
   const { toast } = useToast(); 
+  const [randomWordEntry, setRandomWordEntry] = useState<WordEntry | null>(null);
+  const [randomWordCategoryName, setRandomWordCategoryName] = useState<string | null>(null);
 
   useEffect(() => {
     setIsMounted(true);
+
+    const allWordsWithCategory: Array<{ word: WordEntry; categoryName: string }> = [];
+    CATEGORIES_DATA.forEach(category => {
+      category.words.forEach(word => {
+        allWordsWithCategory.push({ word, categoryName: category.name.replace(/\s*\(.*\)\s*/, '') });
+      });
+    });
+
+    if (allWordsWithCategory.length > 0) {
+      const randomIndex = Math.floor(Math.random() * allWordsWithCategory.length);
+      setRandomWordEntry(allWordsWithCategory[randomIndex].word);
+      setRandomWordCategoryName(allWordsWithCategory[randomIndex].categoryName);
+    }
   }, []);
 
   if (!isMounted) {
@@ -201,7 +218,23 @@ export default function Home() {
                     icon={<BookText className="w-7 h-7 text-accent" />} 
                   />
                 </Link>
-                <FeatureButton title="নতুন শব্দ" description="আপনার শব্দ তালিকায় নতুন শব্দ যোগ করুন" icon={<PlusCircle className="w-7 h-7 text-accent" />} onClick={() => handleFeatureButtonClick("নতুন শব্দ")} />
+                
+                {/* Replaced FeatureButton for "নতুন শব্দ" with InfoCard for random word */}
+                <InfoCard title="এলোমেলো শব্দ" icon={<Sparkles className="w-7 h-7 text-accent" />}>
+                  {randomWordEntry && randomWordCategoryName ? (
+                    <div className="flex flex-col justify-center h-full">
+                      <h3 className="text-xl font-semibold text-primary">{randomWordEntry.bengali}</h3>
+                      <p className="text-lg text-foreground mt-1">{randomWordEntry.malay}</p>
+                      {randomWordEntry.pronunciation && (
+                        <p className="text-sm text-muted-foreground">({randomWordEntry.pronunciation})</p>
+                      )}
+                      <p className="text-xs text-muted-foreground/80 mt-2">ক্যাটাগরি: {randomWordCategoryName}</p>
+                    </div>
+                  ) : (
+                    <p className="text-muted-foreground">একটি শব্দ লোড হচ্ছে...</p>
+                  )}
+                </InfoCard>
+
                 <FeatureButton title="বাক্য" description="উদাহরণসহ বাক্য সংগ্রহ দেখুন" icon={<MessageSquareText className="w-7 h-7 text-accent" />} onClick={() => handleFeatureButtonClick("বাক্য")} />
                 <FeatureButton title="নতুন বাক্য" description="নতুন বাক্য যোগ ও অনুশীলন করুন" icon={<MessageSquarePlus className="w-7 h-7 text-accent" />} onClick={() => handleFeatureButtonClick("নতুন বাক্য")} />
               </div>
@@ -226,3 +259,4 @@ export default function Home() {
     </SidebarProvider>
   );
 }
+
