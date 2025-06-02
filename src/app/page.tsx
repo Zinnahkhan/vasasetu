@@ -210,7 +210,7 @@ export default function Home() {
         <SidebarInset>
           <main className="flex-1 p-4 md:p-6 lg:p-8 pt-20 md:pt-24">
             <div className="max-w-5xl mx-auto">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
+              <div className="grid grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
                 <Link href="/words" passHref legacyBehavior>
                   <FeatureButton 
                     title="শব্দ" 
@@ -233,7 +233,9 @@ export default function Home() {
                     <p className="text-muted-foreground">একটি শব্দ লোড হচ্ছে...</p>
                   )}
                 </InfoCard>
+              </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
                 <Link href="/sentences" passHref legacyBehavior>
                   <FeatureButton 
                     title="বাক্য" 
@@ -264,4 +266,3 @@ export default function Home() {
     </SidebarProvider>
   );
 }
-
