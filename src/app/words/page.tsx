@@ -12,49 +12,54 @@ import MobileDrawerContent from '@/components/MobileDrawerContent';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Home } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation'; // Ensure this is from next/navigation
 
 export default function WordsPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
   const [wordsForCategory, setWordsForCategory] = useState<WordEntry[]>([]);
-  const [isLoading, setIsLoading] = useState(false); 
-  const [isInitialLoading, setIsInitialLoading] = useState(true); 
+  const [isLoading, setIsLoading] = useState(false);
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [sidebarDefaultOpen, setSidebarDefaultOpen] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
     setIsInitialLoading(true);
     setCategories(CATEGORIES_DATA);
-    setIsInitialLoading(false); 
+    setIsInitialLoading(false);
 
     const storedSidebarState = typeof window !== 'undefined' ? document.cookie.split('; ').find(row => row.startsWith('sidebar_state='))?.split('=')[1] : null;
     if (storedSidebarState) {
       setSidebarDefaultOpen(storedSidebarState === 'expanded');
     } else {
-      setSidebarDefaultOpen(typeof window !== 'undefined' && window.innerWidth > 768);
+      if (typeof window !== 'undefined') {
+        setSidebarDefaultOpen(window.innerWidth > 768);
+      } else {
+        setSidebarDefaultOpen(true); // Default for SSR or when window is not immediately available
+      }
     }
   }, []);
 
   useEffect(() => {
     if (selectedCategory) {
-      setIsLoading(true); 
+      setIsLoading(true);
       const categoryData = CATEGORIES_DATA.find(cat => cat.id === selectedCategory.id);
       setWordsForCategory(categoryData ? categoryData.words : []);
-      
+
       const timer = setTimeout(() => {
-        setIsLoading(false); 
-      }, 300); 
+        setIsLoading(false);
+      }, 300);
       return () => clearTimeout(timer);
 
     } else {
       setWordsForCategory([]);
-      if (!isInitialLoading) setIsLoading(false); 
+      if (!isInitialLoading) setIsLoading(false);
     }
   }, [selectedCategory, isInitialLoading]);
 
   const handleSelectCategory = (category: Category) => {
     if (selectedCategory?.id === category.id) {
+      // If the same category is clicked, do nothing or toggle off (optional)
     } else {
       setSelectedCategory(category);
     }
@@ -64,9 +69,9 @@ export default function WordsPage() {
     <SidebarProvider defaultOpen={sidebarDefaultOpen}>
       <div className="flex flex-col min-h-screen bg-background">
         <AppHeader />
-        
-        <Sidebar 
-            collapsible="icon" 
+
+        <Sidebar
+            collapsible="icon"
             variant="sidebar"
             className="shadow-md border-r bg-sidebar text-sidebar-foreground md:hidden"
             style={{ '--sidebar-width': '16rem' } as React.CSSProperties}
@@ -78,11 +83,11 @@ export default function WordsPage() {
              />
         </Sidebar>
 
-        <Sidebar 
-            collapsible="icon" 
-            variant="sidebar" 
-            className="hidden md:flex shadow-md border-r bg-sidebar text-sidebar-foreground" 
-            style={{ '--sidebar-width': '16rem' } as React.CSSProperties} 
+        <Sidebar
+            collapsible="icon"
+            variant="sidebar"
+            className="hidden md:flex shadow-md border-r bg-sidebar text-sidebar-foreground"
+            style={{ '--sidebar-width': '16rem' } as React.CSSProperties}
         >
           <AppSidebarContent
             categories={categories}
@@ -102,22 +107,22 @@ export default function WordsPage() {
                 <ArrowLeft className="h-4 w-4" />
                 পিছনে যান
               </Button>
-              <Link href="/" passHref legacyBehavior>
-                <Button
-                  as="a"
-                  variant="outline"
-                  size="icon"
-                  className="text-primary border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary rounded-full p-2 transition-all duration-300 ease-in-out transform hover:scale-105"
-                  aria-label="হোমে ফিরে যান"
-                >
+              <Button
+                asChild
+                variant="outline"
+                size="icon"
+                className="text-primary border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary rounded-full p-2 transition-all duration-300 ease-in-out transform hover:scale-105"
+                aria-label="হোমে ফিরে যান"
+              >
+                <Link href="/">
                   <Home className="h-5 w-5" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
             <WordDisplay
               category={selectedCategory}
               words={wordsForCategory}
-              isLoading={isLoading || isInitialLoading} 
+              isLoading={isLoading || isInitialLoading}
               allCategories={categories}
               onSelectCategory={handleSelectCategory}
             />

@@ -4,20 +4,20 @@
 import { useState, useEffect } from 'react';
 import AppHeader from '@/components/layout/AppHeader';
 import AppSidebarContent from '@/components/layout/AppSidebarContent';
-import WordDisplay from '@/components/WordDisplay'; 
-import { SENTENCE_CATEGORIES_DATA } from '@/constants/sentenceCategories'; 
+import WordDisplay from '@/components/WordDisplay';
+import { SENTENCE_CATEGORIES_DATA } from '@/constants/sentenceCategories';
 import type { Category, WordEntry } from '@/types';
 import { SidebarProvider, Sidebar, SidebarInset } from "@/components/ui/sidebar";
 import MobileDrawerContent from '@/components/MobileDrawerContent';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Home, ArrowLeft } from 'lucide-react'; 
-import { useRouter } from 'next/navigation';
+import { Home, ArrowLeft } from 'lucide-react';
+import { useRouter } from 'next/navigation'; // Ensure this is from next/navigation
 
 export default function SentencesPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
-  const [sentencesForCategory, setSentencesForCategory] = useState<WordEntry[]>([]); 
+  const [sentencesForCategory, setSentencesForCategory] = useState<WordEntry[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [sidebarDefaultOpen, setSidebarDefaultOpen] = useState(false);
@@ -32,7 +32,11 @@ export default function SentencesPage() {
     if (storedSidebarState) {
       setSidebarDefaultOpen(storedSidebarState === 'expanded');
     } else {
-      setSidebarDefaultOpen(typeof window !== 'undefined' && window.innerWidth > 768);
+      if (typeof window !== 'undefined') {
+        setSidebarDefaultOpen(window.innerWidth > 768);
+      } else {
+        setSidebarDefaultOpen(true); // Default for SSR or when window is not immediately available
+      }
     }
   }, []);
 
@@ -41,7 +45,7 @@ export default function SentencesPage() {
       setIsLoading(true);
       const categoryData = SENTENCE_CATEGORIES_DATA.find(cat => cat.id === selectedCategory.id);
       setSentencesForCategory(categoryData ? categoryData.words : []);
-      
+
       const timer = setTimeout(() => {
         setIsLoading(false);
       }, 300);
@@ -61,28 +65,28 @@ export default function SentencesPage() {
     <SidebarProvider defaultOpen={sidebarDefaultOpen}>
       <div className="flex flex-col min-h-screen bg-background">
         <AppHeader />
-        
-        <Sidebar 
-            collapsible="icon" 
+
+        <Sidebar
+            collapsible="icon"
             variant="sidebar"
             className="shadow-md border-r bg-sidebar text-sidebar-foreground md:hidden"
             style={{ '--sidebar-width': '16rem' } as React.CSSProperties}
         >
             <AppSidebarContent
-                categories={categories} 
+                categories={categories}
                 selectedCategory={selectedCategory}
                 onSelectCategory={handleSelectCategory}
              />
         </Sidebar>
 
-        <Sidebar 
-            collapsible="icon" 
+        <Sidebar
+            collapsible="icon"
             variant="sidebar"
             className="hidden md:flex shadow-md border-r bg-sidebar text-sidebar-foreground"
             style={{ '--sidebar-width': '16rem' } as React.CSSProperties}
         >
           <AppSidebarContent
-            categories={categories} 
+            categories={categories}
             selectedCategory={selectedCategory}
             onSelectCategory={handleSelectCategory}
           />
@@ -99,24 +103,24 @@ export default function SentencesPage() {
                     <ArrowLeft className="h-4 w-4" />
                     পিছনে যান
                 </Button>
-                <Link href="/" passHref legacyBehavior>
-                    <Button
-                    as="a"
-                    variant="outline"
-                    size="icon"
-                    className="text-primary border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary rounded-full p-2 transition-all duration-300 ease-in-out transform hover:scale-105"
-                    aria-label="হোমে ফিরে যান"
-                    >
+                <Button
+                  asChild
+                  variant="outline"
+                  size="icon"
+                  className="text-primary border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary rounded-full p-2 transition-all duration-300 ease-in-out transform hover:scale-105"
+                  aria-label="হোমে ফিরে যান"
+                >
+                  <Link href="/">
                     <Home className="h-5 w-5" />
-                    </Button>
-                </Link>
+                  </Link>
+                </Button>
             </div>
-            
+
             <WordDisplay
               category={selectedCategory}
-              words={sentencesForCategory} 
+              words={sentencesForCategory}
               isLoading={isLoading || isInitialLoading}
-              allCategories={categories} 
+              allCategories={categories}
               onSelectCategory={handleSelectCategory}
             />
           </main>
