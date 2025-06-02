@@ -1,3 +1,4 @@
+
 import type { Category } from '@/types';
 
 export const CATEGORIES_DATA: Category[] = [
@@ -11,6 +12,56 @@ export const CATEGORIES_DATA: Category[] = [
       { bengali: 'পেঁপে', malay: 'Betik', pronunciation: 'বেতিক' },
       { bengali: 'আনারস', malay: 'Nanas', pronunciation: 'নানাস' },
       { bengali: 'তরমুজ', malay: 'Tembikai', pronunciation: 'তেম্বিকাই' },
+      { bengali: 'পেয়ারা', malay: 'Jambu Biji', pronunciation: 'জাম্বু বিজি' },
+      { bengali: 'লিচু', malay: 'Laici', pronunciation: 'লাইচি' },
+      { bengali: 'জাম', malay: 'Jambu Bol', pronunciation: 'জাম্বু বোল' },
+      { bengali: 'বেল', malay: 'Maja', pronunciation: 'মাজা' },
+      { bengali: 'কাঁঠাল', malay: 'Nangka', pronunciation: 'নাংকা' },
+      { bengali: 'আঙুর', malay: 'Anggur', pronunciation: 'আংগুর' },
+      { bengali: 'কমলা', malay: 'Oren', pronunciation: 'ওরেন' },
+      { bengali: 'লেবু', malay: 'Limau', pronunciation: 'লিমো' },
+      { bengali: 'ডালিম', malay: 'Delima', pronunciation: 'ডেলিমা' },
+      { bengali: 'নারিকেল', malay: 'Kelapa', pronunciation: 'কেলাপা' },
+      { bengali: 'খেজুর', malay: 'Kurma', pronunciation: 'কুরমা' },
+      { bengali: 'জলপাই', malay: 'Zaitun', pronunciation: 'জাইতুন' },
+      { bengali: 'বরই', malay: 'Bidara', pronunciation: 'বিডারা' },
+      { bengali: 'তেঁতুল', malay: 'Asam Jawa', pronunciation: 'আসাম জাওয়া' },
+      { bengali: 'আমলকী', malay: 'Melaka', pronunciation: 'মেলাকা' },
+      { bengali: 'সফেদা', malay: 'Ciku', pronunciation: 'চিকু' },
+      { bengali: 'তাল', malay: 'Buah Lontar', pronunciation: 'বুয়াহ লোন্টার' },
+      { bengali: 'জামরুল', malay: 'Jambu Air', pronunciation: 'জাম্বু আইর' },
+      { bengali: 'আতা', malay: 'Nona', pronunciation: 'নোনা' },
+      { bengali: 'চেরী', malay: 'Ceri', pronunciation: 'চেরি' },
+      { bengali: 'স্ট্রবেরি', malay: 'Strawberi', pronunciation: 'স্ট্রবেরি' },
+      { bengali: 'কিউই', malay: 'Kiwi', pronunciation: 'কিউই' },
+      { bengali: 'ড্রাগন ফল', malay: 'Buah Naga', pronunciation: 'বুয়াহ নাগা' },
+      { bengali: 'অ্যাভোকাডো', malay: 'Avokado', pronunciation: 'আভোকাডো' },
+      { bengali: 'আপেল', malay: 'Epal', pronunciation: 'এপাল' },
+      { bengali: 'নাশপাতি', malay: 'Pear', pronunciation: 'পেয়ার' },
+      { bengali: 'বেদানা', malay: 'Delima Merah', pronunciation: 'ডেলিমা মেরাহ' },
+      { bengali: 'করমচা', malay: 'Karonda', pronunciation: 'কারোন্দা' },
+      { bengali: 'লটকন', malay: 'Langsat', pronunciation: 'লাংসাত' },
+      { bengali: 'বাঙ্গী', malay: 'Tembikai Susu', pronunciation: 'তেম্বিকাই সুসু' },
+      { bengali: 'ফুটি', malay: 'Melon Kuning', pronunciation: 'মেলন কুনিং' },
+      { bengali: 'কামরাঙ্গা', malay: 'Belimbing', pronunciation: 'বেলিম্বিং' },
+      { bengali: 'কদবেল', malay: 'Kawista', pronunciation: 'কাউইস্তা' },
+      { bengali: 'পানিফল', malay: 'Sengkuang Cina', pronunciation: 'সেংকুয়াং চীনা' },
+      { bengali: 'ডুমুর', malay: 'Buah Tin', pronunciation: 'বুয়াহ তিন' },
+      { bengali: 'শসা', malay: 'Timun', pronunciation: 'তিমুন' },
+      { bengali: 'বাদাম', malay: 'Kacang Badam', pronunciation: 'কাচাং বাদাম' },
+      { bengali: 'কাজুবাদাম', malay: 'Kacang Gajus', pronunciation: 'কাচাং গাজুস' },
+      { bengali: 'পেস্তাবাদাম', malay: 'Kacang Pistacio', pronunciation: 'কাচাং পিস্তাচিও' },
+      { bengali: 'আখরোট', malay: 'Kacang Walnut', pronunciation: 'কাচাং ওয়ালনাট' },
+      { bengali: 'চালতা', malay: 'Simpoh Air', pronunciation: 'সিমপোহ আইর' },
+      { bengali: 'ডেউয়া', malay: 'Tampoi', pronunciation: 'টেমপোই' },
+      { bengali: 'গাব', malay: 'Buah Mentega', pronunciation: 'বুয়াহ মেন্তেগা' },
+      { bengali: 'ম্যাংগোস্টিন', malay: 'Manggis', pronunciation: 'মাংগিস' },
+      { bengali: 'গোলাপজাম', malay: 'Jambu Mawar', pronunciation: 'জাম্বু মাওয়ার' },
+      { bengali: 'তৈকর', malay: 'Asam Gelugur', pronunciation: 'আসাম গেলুগুর' },
+      { bengali: 'আঁশফল', malay: 'Longan', pronunciation: 'লোঙ্গান' },
+      { bengali: 'বিলিম্বি', malay: 'Belimbing Buluh', pronunciation: 'বেলিম্বিং বুলুহ' },
+      { bengali: 'সাতকরা', malay: 'Limau Kasturi', pronunciation: 'লিমো কাস্তুরি' },
+      { bengali: 'রামবুটান', malay: 'Rambutan', pronunciation: 'রামবুটান' },
     ],
   },
   {
@@ -253,7 +304,7 @@ export const CATEGORIES_DATA: Category[] = [
   {
     id: 'religious_terms',
     name: 'ধর্মীয় শব্দ (Religious Terms)',
-    iconName: 'BookHeart', // Using BookHeart as a more generic religious symbol
+    iconName: 'BookHeart', 
     words: [
       { bengali: 'আল্লাহ', malay: 'Allah', pronunciation: 'আল্লাহ' },
       { bengali: 'মসজিদ', malay: 'Masjid', pronunciation: 'মসজিদ' },
@@ -332,3 +383,5 @@ export const CATEGORIES_DATA: Category[] = [
     ],
   },
 ];
+
+    
