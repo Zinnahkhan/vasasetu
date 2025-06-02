@@ -11,7 +11,7 @@ import { SidebarProvider, Sidebar, SidebarInset } from "@/components/ui/sidebar"
 import MobileDrawerContent from '@/components/MobileDrawerContent';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft } from 'lucide-react';
+import { Home } from 'lucide-react'; // Import Home icon
 
 export default function SentencesPage() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -90,28 +90,19 @@ export default function SentencesPage() {
 
         <SidebarInset>
           <main className="flex-1 p-4 md:p-6 lg:p-8 pt-20 md:pt-24">
-            <div className="w-full flex justify-center">
+            <div className="w-full flex justify-center mb-6">
               <Link href="/" passHref legacyBehavior>
                 <Button 
                   variant="outline" 
-                  className="mb-6 text-sm border-primary text-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary"
+                  size="icon"
+                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary rounded-full p-2"
+                  aria-label="হোমে ফিরে যান"
                 >
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  হোমে ফিরে যান
+                  <Home className="h-5 w-5" />
                 </Button>
               </Link>
             </div>
-            <div className="w-full flex justify-center">
-              <Link href="/" passHref legacyBehavior>
-                <Button 
-                  variant="outline" 
-                  className="mb-6 text-sm border-primary text-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary"
-                >
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  হোমে ফিরে যান
-                </Button>
-              </Link>
-            </div>
+            
             {/* Reusing WordDisplay; it will show "no words" message for now */}
             <WordDisplay
               category={selectedCategory}
