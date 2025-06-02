@@ -3,7 +3,7 @@
 
 import { useState, useEffect, type ReactNode } from 'react';
 import AppHeader from '@/components/layout/AppHeader';
-import { Button, type ButtonProps } from "@/components/ui/button"; // Import ButtonProps
+import { Button, type ButtonProps } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -23,33 +23,38 @@ import MobileDrawerContent from '@/components/MobileDrawerContent';
 import { useToast } from "@/hooks/use-toast";
 import { CATEGORIES_DATA } from '@/constants/categories';
 import type { WordEntry } from '@/types';
-import { cn } from "@/lib/utils"; // Import cn utility
-import * as React from "react"; // Import React for forwardRef
+import { cn } from "@/lib/utils";
+import * as React from "react";
 
 // Helper components for buttons and info cards
-interface FeatureButtonProps extends ButtonProps { 
+interface FeatureButtonProps extends ButtonProps {
   title: string;
   description: string;
   icon: ReactNode;
+  href?: string; // Added to acknowledge href from Link
 }
 
 const FeatureButton = React.forwardRef<HTMLButtonElement, FeatureButtonProps>(
-  ({ title, description, icon, className, ...props }, ref) => {
+  ({ title, description, icon, className, asChild: propAsChild, ...restProps }, ref) => {
+    // `propAsChild` captures the asChild prop if passed (e.g., from <Link asChild>).
+    // `restProps` contains other props like href, onClick, etc.
+    // We pass `restProps` to the ShadCN Button, ensuring that `propAsChild` (from Link)
+    // does not interfere with the ShadCN Button's own asChild logic or get passed to DOM elements.
     return (
       <Button
-        ref={ref} 
+        ref={ref}
         variant="outline"
         className={cn(
           "h-auto p-6 flex flex-col items-start text-left shadow-md hover:shadow-lg transition-shadow rounded-lg border-border bg-card w-full",
           className
         )}
-        {...props}
+        {...restProps} // Pass props like href, onClick. propAsChild is not included here.
       >
-        <div className="flex items-center gap-3 mb-2"> 
+        <div className="flex items-center gap-3 mb-2">
           {icon}
-          <h3 className="text-xl font-semibold text-primary">{title}</h3> 
+          <h3 className="text-xl font-semibold text-primary">{title}</h3>
         </div>
-        <p className="text-sm text-muted-foreground">{description}</p> 
+        <p className="text-sm text-muted-foreground">{description}</p>
       </Button>
     );
   }
@@ -93,7 +98,7 @@ function TranslateSection() {
       return;
     }
     setIsLoading(true);
-    setMalayText(''); 
+    setMalayText('');
     try {
       const result = await translateBengaliToMalay({ bengaliWord: bengaliText } as TranslateBengaliToMalayInput);
       setMalayText(result.malayTranslation);
@@ -168,7 +173,7 @@ function TranslateSection() {
 export default function Home() {
   const [isMounted, setIsMounted] = useState(false);
   const [sidebarDefaultOpen, setSidebarDefaultOpen] = useState(false);
-  const { toast } = useToast(); 
+  const { toast } = useToast();
   const [randomWordEntry, setRandomWordEntry] = useState<WordEntry | null>(null);
   const [randomWordCategoryName, setRandomWordCategoryName] = useState<string | null>(null);
 
@@ -206,8 +211,8 @@ export default function Home() {
     <SidebarProvider defaultOpen={sidebarDefaultOpen}>
       <div className="flex flex-col min-h-screen bg-background">
         <AppHeader />
-        <Sidebar 
-            collapsible="icon" 
+        <Sidebar
+            collapsible="icon"
             variant="sidebar"
             className="shadow-md border-r bg-sidebar text-sidebar-foreground md:hidden"
             style={{ '--sidebar-width': '16rem' } as React.CSSProperties}
@@ -220,13 +225,13 @@ export default function Home() {
             <div className="max-w-5xl mx-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
                 <Link href="/words" asChild>
-                  <FeatureButton 
-                    title="শব্দ" 
-                    description="সংরক্ষিত শব্দভাণ্ডার অন্বেষণ করুন" 
+                  <FeatureButton
+                    title="শব্দ"
+                    description="সংরক্ষিত শব্দভাণ্ডার অন্বেষণ করুন"
                     icon={<BookText className="w-7 h-7 text-accent" />}
                   />
                 </Link>
-                
+
                 <InfoCard title="এলোমেলো শব্দ" icon={<Sparkles className="w-7 h-7 text-accent" />}>
                   {randomWordEntry && randomWordCategoryName ? (
                     <div className="flex flex-col justify-center h-full">
@@ -245,10 +250,10 @@ export default function Home() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
                 <Link href="/sentences" asChild>
-                  <FeatureButton 
-                    title="বাক্য" 
-                    description="উদাহরণসহ বাক্য সংগ্রহ দেখুন" 
-                    icon={<MessageSquareText className="w-6 h-6 text-accent" />}
+                  <FeatureButton
+                    title="বাক্য"
+                    description="উদাহরণসহ বাক্য সংগ্রহ দেখুন"
+                    icon={<MessageSquareText className="w-7 h-7 text-accent" />}
                   />
                 </Link>
                 <FeatureButton title="নতুন বাক্য" description="নতুন বাক্য যোগ ও অনুশীলন করুন" icon={<MessageSquarePlus className="w-6 h-6 text-accent" />} onClick={() => handleFeatureButtonClick("নতুন বাক্য")} />
@@ -274,4 +279,3 @@ export default function Home() {
     </SidebarProvider>
   );
 }
-
