@@ -100,12 +100,17 @@ export default function WordsPage() {
 
         <SidebarInset>
           <main className="flex-1 p-4 md:p-6 lg:p-8 pt-20 md:pt-24">
-            <Link href="/" passHref legacyBehavior>
-              <Button variant="outline" className="mb-6 text-sm">
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                হোমে ফিরে যান
-              </Button>
-            </Link>
+            <div className="w-full flex justify-center">
+              <Link href="/" passHref legacyBehavior>
+                <Button 
+                  variant="outline" 
+                  className="mb-6 text-sm border-primary text-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary"
+                >
+                  <ArrowLeft className="mr-2 h-4 w-4" />
+                  হোমে ফিরে যান
+                </Button>
+              </Link>
+            </div>
             <WordDisplay
               category={selectedCategory}
               words={wordsForCategory}
