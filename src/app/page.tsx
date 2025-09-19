@@ -27,17 +27,14 @@ import { cn } from "@/lib/utils";
 import * as React from "react";
 
 // Helper components for buttons and info cards
-interface FeatureButtonProps extends ButtonProps { // Extends ButtonProps
+interface FeatureButtonProps extends ButtonProps {
   title: string;
   description: string;
   icon: ReactNode;
-  // href is implicitly handled by Link when asChild is used
 }
 
 const FeatureButton = React.forwardRef<HTMLButtonElement, FeatureButtonProps>(
-  ({ title, description, icon, className, asChild, ...props }, ref) => {
-    // 'asChild' is now correctly destructured and passed to the ShadCN Button.
-    // 'props' will contain other button props like onClick, or href if Link is the parent.
+  ({ title, description, icon, className, asChild = false, ...props }, ref) => {
     return (
       <Button
         ref={ref}
@@ -46,14 +43,9 @@ const FeatureButton = React.forwardRef<HTMLButtonElement, FeatureButtonProps>(
           "h-auto p-6 flex flex-col items-start text-left shadow-md hover:shadow-lg transition-shadow rounded-lg border-border bg-card w-full",
           className
         )}
-        asChild={asChild} // Pass the asChild prop to the ShadCN Button
-        {...props}        // Pass the rest of the props (like href from Link)
+        asChild={asChild}
+        {...props}
       >
-        {/* Wrap children in a Fragment when asChild is true,
-            otherwise, Button itself handles its children.
-            ShadCN Button with asChild={true} expects a single child to clone props onto.
-            If Link is the parent with asChild, Link provides the <a> tag.
-        */}
         <>
           <div className="flex items-center gap-3 mb-2">
             {icon}
@@ -230,11 +222,12 @@ export default function Home() {
           <main className="flex-1 p-4 md:p-6 lg:p-8 pt-20 md:pt-24">
             <div className="max-w-5xl mx-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
-                <Link href="/words" asChild>
+                <Link href="/words" passHref legacyBehavior>
                   <FeatureButton
                     title="শব্দ"
                     description="সংরক্ষিত শব্দভাণ্ডার অন্বেষণ করুন"
                     icon={<BookText className="w-7 h-7 text-accent" />}
+                    asChild
                   />
                 </Link>
 
@@ -255,11 +248,12 @@ export default function Home() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
-                <Link href="/sentences" asChild>
+                <Link href="/sentences" passHref legacyBehavior>
                   <FeatureButton
                     title="বাক্য"
                     description="উদাহরণসহ বাক্য সংগ্রহ দেখুন"
                     icon={<MessageSquareText className="w-7 h-7 text-accent" />}
+                    asChild
                   />
                 </Link>
                 <FeatureButton title="নতুন বাক্য" description="নতুন বাক্য যোগ ও অনুশীলন করুন" icon={<MessageSquarePlus className="w-6 h-6 text-accent" />} onClick={() => handleFeatureButtonClick("নতুন বাক্য")} />
@@ -285,4 +279,3 @@ export default function Home() {
     </SidebarProvider>
   );
 }
-
