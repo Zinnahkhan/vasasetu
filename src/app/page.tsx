@@ -39,20 +39,17 @@ const FeatureButton = React.forwardRef<HTMLButtonElement, FeatureButtonProps>(
       <Button
         ref={ref}
         variant="outline"
-        className={cn(
-          "h-auto p-6 flex flex-col items-start text-left shadow-md hover:shadow-lg transition-shadow rounded-lg border-border bg-card w-full",
-          className
-        )}
+        className={cn("h-auto w-full p-0", className)}
         asChild={asChild}
         {...props}
       >
-        <>
+        <div className="flex h-full w-full flex-col items-start rounded-lg border-border bg-card p-6 text-left shadow-md transition-shadow hover:shadow-lg">
           <div className="flex items-center gap-3 mb-2">
             {icon}
             <h3 className="text-xl font-semibold text-primary">{title}</h3>
           </div>
           <p className="text-sm text-muted-foreground">{description}</p>
-        </>
+        </div>
       </Button>
     );
   }
